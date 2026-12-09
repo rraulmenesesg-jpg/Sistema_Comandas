@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#38253A" name="theme-color"/>
+<title>Nueva comanda | Los Pepes</title>
+<link href="../../public/img/isotipo_principal.ico" rel="icon"/>
+<link href="../styles/variables.css" rel="stylesheet"/>
+<link href="../styles/base.css" rel="stylesheet"/>
+<link href="../styles/layout.css" rel="stylesheet"/>
+<link href="../styles/componentes.css" rel="stylesheet"/>
+<link href="../styles/pantallas.css" rel="stylesheet"/>
+<link href="../styles/iconos.css" rel="stylesheet"/>
+<link href="../styles/identidad.css" rel="stylesheet"/>
+<link href="../styles/panel.css" rel="stylesheet"/>
+<script src="../scripts/panel.js" defer></script>
+</head>
+<body class="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="admin.html">Cierre</a><a href="admin-mesero.html">Comandas</a><a href="admin-nueva.html" aria-current="page">Nueva</a><a href="admin-listas.html">Listas</a><a href="admin-taquero.html">Plancha</a><a href="catalogo.html">Catálogo</a><a href="historial-admin.html">Historial</a></nav>
+<div class="topbar-der"><a class="salir" href="../../index.html">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel sin-pie">
+<div class="nueva">
+<section aria-label="Productos" class="carta"><article class="prod activo" data-id="pastor" data-nombre="Pastor" data-precio="25" data-qty="2" data-nota="Sin cebolla"><div><h3>Pastor</h3><span class="precio">$25</span></div><div class="paso"><button type="button" class="menos" data-menos="pastor" aria-label="Quitar uno">−</button><span class="cant">2</span><button type="button" class="mas" data-mas="pastor" aria-label="Agregar Pastor">+</button></div></article><article class="prod" data-id="bistec" data-nombre="Bistec" data-precio="30" data-qty="0" data-nota=""><div><h3>Bistec</h3><span class="precio">$30</span></div><div class="paso"><button type="button" class="menos" data-menos="bistec" aria-label="Quitar uno">−</button><span class="cant">0</span><button type="button" class="mas" data-mas="bistec" aria-label="Agregar Bistec">+</button></div></article><article class="prod" data-id="suadero" data-nombre="Suadero" data-precio="30" data-qty="0" data-nota=""><div><h3>Suadero</h3><span class="precio">$30</span></div><div class="paso"><button type="button" class="menos" data-menos="suadero" aria-label="Quitar uno">−</button><span class="cant">0</span><button type="button" class="mas" data-mas="suadero" aria-label="Agregar Suadero">+</button></div></article><article class="prod activo" data-id="gringa" data-nombre="Gringa" data-precio="60" data-qty="1" data-nota=""><div><h3>Gringa</h3><span class="precio">$60</span></div><div class="paso"><button type="button" class="menos" data-menos="gringa" aria-label="Quitar uno">−</button><span class="cant">1</span><button type="button" class="mas" data-mas="gringa" aria-label="Agregar Gringa">+</button></div></article><article class="prod activo" data-id="quesadilla" data-nombre="Quesadilla" data-precio="40" data-qty="1" data-nota=""><div><h3>Quesadilla</h3><span class="precio">$40</span></div><div class="paso"><button type="button" class="menos" data-menos="quesadilla" aria-label="Quitar uno">−</button><span class="cant">1</span><button type="button" class="mas" data-mas="quesadilla" aria-label="Agregar Quesadilla">+</button></div></article><article class="prod" data-id="agua" data-nombre="Agua fresca" data-precio="25" data-qty="0" data-nota=""><div><h3>Agua fresca</h3><span class="precio">$25</span></div><div class="paso"><button type="button" class="menos" data-menos="agua" aria-label="Quitar uno">−</button><span class="cant">0</span><button type="button" class="mas" data-mas="agua" aria-label="Agregar Agua fresca">+</button></div></article></section>
+<aside aria-label="Borrador de comanda" class="borrador">
+<div class="tipo"><label><input checked="" name="tipo" type="radio"/>General</label><label><input name="tipo" type="radio"/>Para llevar</label></div>
+<ul class="lineas"><li class="linea" data-id="pastor"><span class="nom">Pastor</span><span class="sub">$50.00</span><div class="ctl"><button type="button" class="mini" data-menos="pastor" aria-label="Quitar uno">−</button><span class="cq">2</span><button type="button" class="mini mas-m" data-mas="pastor" aria-label="Agregar uno">+</button><button type="button" class="nota-btn" data-nota="pastor">Editar nota</button></div><span class="nota-ver">Sin cebolla</span></li><li class="linea" data-id="gringa"><span class="nom">Gringa</span><span class="sub">$60.00</span><div class="ctl"><button type="button" class="mini" data-menos="gringa" aria-label="Quitar uno">−</button><span class="cq">1</span><button type="button" class="mini mas-m" data-mas="gringa" aria-label="Agregar uno">+</button><button type="button" class="nota-btn" data-nota="gringa">+ Nota</button></div></li><li class="linea" data-id="quesadilla"><span class="nom">Quesadilla</span><span class="sub">$40.00</span><div class="ctl"><button type="button" class="mini" data-menos="quesadilla" aria-label="Quitar uno">−</button><span class="cq">1</span><button type="button" class="mini mas-m" data-mas="quesadilla" aria-label="Agregar uno">+</button><button type="button" class="nota-btn" data-nota="quesadilla">+ Nota</button></div></li></ul>
+<div class="pie-borrador"><div class="total-b"><span>Total</span><strong data-total="">$150.00</strong></div>
+<a class="boton grande enviar" href="admin-mesero.html">Enviar a plancha <span aria-hidden="true" class="ico i-derecha"></span></a></div>
+</aside>
+</div>
+</main>
+</body>
+</html>

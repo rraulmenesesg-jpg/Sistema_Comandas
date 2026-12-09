@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#38253A" name="theme-color"/>
+<title>Cobro · Transferencia | Los Pepes</title>
+<link href="../../public/img/isotipo_principal.ico" rel="icon"/>
+<link href="../styles/variables.css" rel="stylesheet"/>
+<link href="../styles/base.css" rel="stylesheet"/>
+<link href="../styles/layout.css" rel="stylesheet"/>
+<link href="../styles/componentes.css" rel="stylesheet"/>
+<link href="../styles/pantallas.css" rel="stylesheet"/>
+<link href="../styles/iconos.css" rel="stylesheet"/>
+<link href="../styles/identidad.css" rel="stylesheet"/>
+<link href="../styles/panel.css" rel="stylesheet"/>
+<script src="../scripts/panel.js" defer></script>
+</head>
+<body class="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="mesero.html">Comandas</a><a href="nueva.html">Nueva</a><a href="listas.html" aria-current="page">Listas</a></nav>
+<div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="../../index.html">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<a class="volver" href="entrega.html"><span aria-hidden="true" class="ico i-izquierda"></span> Entrega</a>
+<div class="cobro" data-cobro="" data-total="150">
+<section class="tarjeta pila">
+<nav aria-label="Método de pago" class="metodos"><a href="cobro.html">Efectivo</a><a href="transferencia.html" aria-current=page>Transferencia</a><a href="tarjeta.html">Tarjeta</a><a href="mixto.html">Mixto</a></nav>
+<div class="campo"><label for="importe">Importe</label><input id="importe" min="0" type="number" value="150"/></div><div class="campo"><label for="ref">Referencia (opcional)</label><input id="ref" placeholder="Referencia no sensible"/></div><label class="opcion"><input data-verifica="" type="checkbox"/> Verifiqué el comprobante</label>
+</section>
+<aside class="cobro-der">
+<div class="total"><small>#017 · Total a cobrar</small><p class="cifra">$150.00</p></div>
+
+<a class="boton grande" data-registrar="" href="pagada.html" >Registrar pago</a>
+</aside>
+</div>
+</main>
+</body>
+</html>
