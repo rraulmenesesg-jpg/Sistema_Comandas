@@ -11,10 +11,13 @@
   const resultLabel = mount.querySelector("[data-cambio-et]");
   const resultValue = mount.querySelector("[data-cambio]");
   const resultBox = mount.querySelector("[data-cambio-box]");
+  const totalDisplay = mount.querySelector("[data-total-formateado]") || mount.querySelector(".total .cifra");
   const methodLabels = mount.querySelectorAll('input[name="resto-por"]');
   const remainderLabel = mount.querySelector('[data-resto-label]');
   const money = value => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(value);
   const number = element => Math.max(0, Number.parseFloat(element?.value) || 0);
+  if (totalDisplay) totalDisplay.textContent = money(total);
+
   let cashEdited = false;
   let electronicEdited = false;
 
