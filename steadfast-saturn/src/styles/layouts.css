@@ -98,3 +98,7 @@
 .seccion h2 { margin-bottom: 4px; }
 @media(max-width: 1000px) { .cuatro,.tres { grid-template-columns: repeat(2,minmax(0,1fr)); } .dividido { grid-template-columns: 1fr; } }
 @media(max-width: 600px) { .dos,.tres,.cuatro { grid-template-columns: 1fr; } .cabecera { padding-top: 14px; padding-bottom: 23px; } .marca img { width: 48px; height: 48px; padding-bottom: 7px; } .titular { margin-top: 20px; } .titular > div { padding: 18px 16px; } .contenido { padding-top: 18px; } .sesion .avatar { display: none; } .encabezado::before { font-size: 92px; right: 14px; top: 42px; text-shadow: -115px 38px 0 #ffffff0e, -36px 138px 0 #f898281c; } }
+
+
+/* El encabezado de rol vive en components/shared; se oculta el duplicado legado del mockup. */
+.panel > header.topbar:not(.topbar--component) { display: none; }

@@ -1,12 +1,8 @@
 ---
-import "../styles/variables.css";
-import "../styles/base.css";
-import "../styles/layout.css";
-import "../styles/componentes.css";
-import "../styles/pantallas.css";
-import "../styles/iconos.css";
-import "../styles/identidad.css";
-import "../styles/panel.css";
+import "../styles/components.css";
+import "../styles/layouts.css";
+import "../styles/pages.css";
+import PanelHeader from "../components/shared/PanelHeader.astro";
 
 interface Props {
   title: string;
@@ -16,9 +12,9 @@ interface Props {
 const { title, bodyClass = "panel" } = Astro.props;
 const path = Astro.url.pathname;
 const requiredRole =
-  path.startsWith("/admin") || path.startsWith("/historial-admin") || ["/catalogo/", "/categorias/", "/platillo/", "/platillo-nuevo/", "/resumen/"].includes(path)
+  path.startsWith("/admin/")
     ? "administrador"
-    : path.startsWith("/taquero") || path.startsWith("/historial-cocina")
+    : path.startsWith("/taquero/")
       ? "taquero"
       : "mesero";
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
@@ -36,6 +32,7 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
     <title>{title} | Taquería Los Pepes</title>
   </head>
   <body class={bodyClass} data-required-role={requiredRole} data-supabase-url={supabaseUrl} data-supabase-key={supabaseKey}>
+    <PanelHeader role={requiredRole} currentPath={path} />
     <slot />
     <script is:inline type="module">
       const root = document.body;

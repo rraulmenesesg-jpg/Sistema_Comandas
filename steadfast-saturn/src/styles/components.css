@@ -152,3 +152,98 @@ img { display: block; max-width: 100%; }
 }
 
 .suave { color: var(--suave); }
+
+
+/* ===== Migración V4 ===== */
+
+/* 01. Identidad visual · Guía Visual Los Pepes */
+:root {
+  --naranja: #F89828;
+  --magenta: #D83878;
+  --morado: #783878;
+  --amarillo: #F8C848;
+  --verde: #687868;
+  --crema: #FFFAF3;
+  --blanco: #FFFFFF;
+  --texto: #352A32;
+  --suave: #756B72;
+  --borde: #E9DED4;
+  --oscuro: #38253A;
+  --exito: #276348;
+  --fondo-exito: #E7F3E9;
+  --alerta: #865309;
+  --fondo-alerta: #FFF1CE;
+  --error: #A92B47;
+  --fondo-error: #FCE8ED;
+  --fondo-morado: #F4EAF5;
+  --gradiente: linear-gradient(135deg, var(--naranja), var(--magenta));
+  --radio: 20px;
+  --sombra: 0 8px 30px #352a3209;
+  --fuente: 'Segoe UI', system-ui, sans-serif;
+}
+
+
+/* ===== Migración V4 ===== */
+
+/* 04. Componentes reutilizables */
+.tarjeta { background: linear-gradient(180deg, #ffffff 0%, #fffdfa 100%); border: 1px solid #efe0d7; border-radius: 24px; padding: 20px; box-shadow: 0 14px 34px #352a320d; min-width: 0; }
+.boton { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 17px; border: 1px solid transparent; border-radius: 12px; font-weight: 750; min-height: 46px; cursor: pointer; text-align: center; background: var(--naranja); color: var(--texto); }
+.boton:hover { filter: brightness(.96); }
+.boton.secundario { color: var(--morado); background: var(--fondo-morado); }
+.boton.linea { background: var(--blanco); border-color: var(--borde); color: var(--texto); }
+.boton.peligro { background: var(--fondo-error); color: var(--error); }
+.boton.oscuro { background: var(--morado); color: var(--blanco); }
+.boton:disabled,.boton[aria-disabled=true] { color: var(--suave); background: #f2efed; cursor: not-allowed; filter: none; }
+.ancho { width: 100%; }
+.etiqueta { display: inline-flex; align-items: center; gap: 5px; white-space: normal; border-radius: 30px; padding: 5px 10px; font-size: .76rem; font-weight: 750; background: var(--fondo-morado); color: var(--morado); }
+.etiqueta.verde { color: var(--exito); background: var(--fondo-exito); }
+.etiqueta.amarilla { color: var(--alerta); background: var(--fondo-alerta); }
+.etiqueta.roja { color: var(--error); background: var(--fondo-error); }
+.etiqueta.neutra { color: var(--suave); background: #f3efeb; }
+.etiqueta.clara { color: #fff; background: #ffffff18; }
+.aviso { padding: 13px 16px; background: var(--fondo-alerta); color: var(--alerta); border-radius: 12px; font-size: .85rem; }
+.aviso.info { background: var(--fondo-morado); color: var(--morado); }
+.aviso.exito { background: var(--fondo-exito); color: var(--exito); }
+.icono { display: inline-grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 11px; background: var(--fondo-morado); color: var(--morado); font-size: 1.2rem; font-weight: 800; }
+.cifra { font-size: clamp(1.6rem,3vw,2.3rem); font-weight: 800; letter-spacing: -.055em; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 9px 0 4px; }
+.tabla { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; text-align: left; white-space: nowrap; }
+th { color: var(--suave); font-size: .73rem; text-transform: uppercase; letter-spacing: .06em; background: var(--crema); }
+th,td { padding: 13px 12px; border-bottom: 1px solid var(--borde); }
+tr:last-child td { border-bottom: 0; }
+.enlace { color: var(--morado); font-weight: 750; text-decoration: underline; text-underline-offset: 3px; }
+.lista { list-style: none; padding: 0; margin: 0; }
+.lista li { padding: 12px 0; border-bottom: 1px solid var(--borde); }
+.lista li:last-child { border: 0; }
+.pestanas { display: flex; gap: 8px; flex-wrap: wrap; }
+.pestanas a { padding: 9px 14px; background: var(--blanco); border: 1px solid var(--borde); border-radius: 30px; font-weight: 700; font-size: .85rem; }
+.pestanas a.activa { background: var(--oscuro); color: var(--blanco); border-color: var(--oscuro); }
+.campo { display: grid; gap: 4px; }
+.opcion { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 10px; margin: 0; }
+.opcion:has(input:checked) { background: var(--fondo-morado); border-color: var(--morado); }
+
+
+/* ===== Migración V4 ===== */
+
+/* 06. Iconos locales · trazos vectoriales integrados en CSS */
+.ico { display:inline-block; width:1.25em; height:1.25em; flex:none; background:currentColor; -webkit-mask:var(--dibujo) center / contain no-repeat; mask:var(--dibujo) center / contain no-repeat; vertical-align:middle; }
+.i-inicio { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2010%209-7%209%207v10H3z%20M9%2020v-7h6v7%22%2F%3E%3C%2Fsvg%3E"); }
+.i-mas { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%205v14M5%2012h14%22%2F%3E%3C%2Fsvg%3E"); }
+.i-reloj { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M12%207v5l3%202%22%2F%3E%3C%2Fsvg%3E"); }
+.i-lista { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%223%22%20width%3D%2216%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M8%208h8M8%2012h8M8%2016h5%22%2F%3E%3C%2Fsvg%3E"); }
+.i-panel { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E"); }
+.i-check { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m5%2012%204%204L19%206%22%2F%3E%3C%2Fsvg%3E"); }
+.i-menu { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%224%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%224%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3Crect%20x%3D%2214%22%20y%3D%2214%22%20width%3D%226%22%20height%3D%226%22%20rx%3D%221%22%2F%3E%3C%2Fsvg%3E"); }
+.i-caja { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%228%22%20width%3D%2218%22%20height%3D%2212%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M7%208V4h10v4M7%2015h10M11%2011h2%22%2F%3E%3C%2Fsvg%3E"); }
+.i-derecha { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2012h15m-6-6%206%206-6%206%22%2F%3E%3C%2Fsvg%3E"); }
+.i-izquierda { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M20%2012H5m6-6-6%206%206%206%22%2F%3E%3C%2Fsvg%3E"); }
+.i-arriba { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%2020V4m-6%206%206-6%206%206%22%2F%3E%3C%2Fsvg%3E"); }
+.i-dinero { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M12%202v20m5-16H9a4%204%200%200%200%200%208h6a3%203%200%200%201%200%206H6%22%2F%3E%3C%2Fsvg%3E"); }
+.i-tendencia { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m3%2017%207-7%204%204%207-8m-6%200h6v6%22%2F%3E%3C%2Fsvg%3E"); }
+.i-mesero { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2017h18M5%2014a7%207%200%200%201%2014%200M12%205v2M3%2014h18M7%2020h10%22%2F%3E%3C%2Fsvg%3E"); }
+.i-plancha { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%2013h16v5H4zM7%2018v3m10-3v3M8%203c-3%203%203%204%200%207m4-7c-3%203%203%204%200%207m4-7c-3%203%203%204%200%207%22%2F%3E%3C%2Fsvg%3E"); }
+.i-taco { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2018a9%209%200%200%201%2018%200H3zM5%2013l2-3%203%201%202-3%203%202%203-1%202%204M8%2015h.1M13%2013h.1M16%2016h.1%22%2F%3E%3C%2Fsvg%3E"); }
+.i-especial { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2018%2012%204l9%2014H3zM6%2015h12M10%2010h.1M14%2012h.1M12%2016h.1%22%2F%3E%3C%2Fsvg%3E"); }
+.i-bebida { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M6%207h12l-2%2014H8L6%207zM4%207h16M13%207l2-5h4M8%2012h8%22%2F%3E%3C%2Fsvg%3E"); }
+.i-salir { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M10%204H4v16h6m4-14%206%206-6%206m6-6H8%22%2F%3E%3C%2Fsvg%3E"); }
+.i-usuario { --dibujo: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.7%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%228%22%20r%3D%224%22%2F%3E%3Cpath%20d%3D%22M4%2021v-2a8%208%200%200%201%2016%200v2%22%2F%3E%3C%2Fsvg%3E"); }

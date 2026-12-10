@@ -1,0 +1,23 @@
+---
+interface Props {
+  role: "administrador" | "mesero" | "taquero";
+  currentPath: string;
+}
+const { role, currentPath } = Astro.props;
+const menus = {
+  administrador: [["Cierre", "/admin/"], ["Comandas", "/admin/admin-mesero/"], ["Nueva", "/admin/admin-nueva/"], ["Por cobrar", "/admin/admin-listas/"], ["Plancha", "/admin/admin-taquero/"], ["Catálogo", "/admin/catalogo/"], ["Historial", "/admin/historial-admin/"]],
+  mesero: [["Comandas", "/mesero/"], ["Nueva", "/mesero/nueva/"], ["Por cobrar", "/mesero/listas/"]],
+  taquero: [["Plancha", "/taquero/"], ["Historial", "/taquero/historial-cocina/"]],
+};
+const links = menus[role];
+const isActive = (href: string) => currentPath.replace(/\/$/, "") === href.replace(/\/$/, "");
+---
+<header class="topbar topbar--component">
+  <nav aria-label="Menú principal" class="tabs">
+    {links.map(([label, href]) => <a href={href} aria-current={isActive(href) ? "page" : undefined}>{label}</a>)}
+  </nav>
+  <div class="topbar-der">
+    {role === "mesero" && <span class="jornada">Jornada activa</span>}
+    <a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a>
+  </div>
+</header>
