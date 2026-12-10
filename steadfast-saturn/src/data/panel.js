@@ -11,7 +11,8 @@ const params = new URLSearchParams(location.search);
 const folioActual = params.get("folio");
 const comandoActual = comandas.find(item => String(item.folio) === String(folioActual));
 const rolAdmin = location.pathname.includes("/admin/") || location.pathname.startsWith("/admin-");
-const base = rolAdmin ? "/admin" : "";
+const detailPath = rolAdmin ? "/admin-detalle" : "/detalle";
+const deliveryPath = rolAdmin ? "/admin-entrega" : "/entrega";
 
 function renderCatalogo() {
   const mount = $("[data-catalogo-mount]");
@@ -54,7 +55,7 @@ function renderComandas() {
         <td>${escapeHTML(comanda.tipo)}</td>
         <td><span class="etiqueta ${comanda.estado === "En preparación" ? "amarilla" : "neutra"}">${escapeHTML(comanda.estado)}</span></td>
         <td>${money(comanda.total)}</td>
-        <td><a class="boton secundario" href="${base}-detalle?folio=${encodeURIComponent(comanda.folio)}">Ver detalle</a></td>
+        <td><a class="boton secundario" href="${detailPath}?folio=${encodeURIComponent(comanda.folio)}">Ver detalle</a></td>
       </tr>`).join("") : '<tr><td colspan="5" class="suave">No hay comandas registradas.</td></tr>';
   }
 
@@ -66,7 +67,7 @@ function renderComandas() {
         <span class="folio">#${String(c.folio).padStart(3, "0")}</span>
         <p>${escapeHTML(c.tipo)}</p>
         <strong class="cifra">${money(c.total)}</strong>
-        <div class="acciones"><a class="boton grande" href="${base}-entrega?folio=${encodeURIComponent(c.folio)}">Continuar entrega</a></div>
+        <div class="acciones"><a class="boton grande" href="${deliveryPath}?folio=${encodeURIComponent(c.folio)}">Continuar entrega</a></div>
       </article>`).join("") : '<p class="suave" role="status">No hay comandas por cobrar.</p>';
   }
 }
