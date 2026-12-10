@@ -179,5 +179,18 @@ renderCancelar();
 renderEntrega();
 prepararCobro();
 
+// Conserva el folio al cambiar de método de pago o regresar a la comanda.
+function preservarFolioEnNavegacion() {
+  if (!folioActual) return;
+  const rolePrefix = rolAdmin ? "/admin/" : "/mesero/";
+  $("a.metodo, .metodos a, a.volver, [data-entrega-mount] a, a[data-registrar]").forEach(link => {
+    const url = new URL(link.getAttribute("href") || "", location.origin);
+    if (url.origin !== location.origin || !url.pathname.startsWith(rolePrefix)) return;
+    url.searchParams.set("folio", folioActual);
+    link.href = url.pathname + url.search + url.hash;
+  });
+}
+preservarFolioEnNavegacion();
+
 // Se ejecuta después de inyectar los productos porque panel.js agrega los controles de cantidad.
 await import("../scripts/panel.js");
