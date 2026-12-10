@@ -1,5 +1,5 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-// https://astro.build/config
-export default defineConfig({});
+// Las rutas operativas conservan el formato /rol/ usado por el login.
+export default defineConfig({ trailingSlash: "always" });
