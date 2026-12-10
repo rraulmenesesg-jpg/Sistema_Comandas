@@ -16,7 +16,7 @@ interface Props {
 const { title, bodyClass = "panel" } = Astro.props;
 const path = Astro.url.pathname;
 const requiredRole =
-  path.startsWith("/admin") || ["/catalogo/", "/categorias/", "/platillo/", "/platillo-nuevo/", "/resumen/"].includes(path)
+  path.startsWith("/admin") || path.startsWith("/historial-admin") || ["/catalogo/", "/categorias/", "/platillo/", "/platillo-nuevo/", "/resumen/"].includes(path)
     ? "administrador"
     : path.startsWith("/taquero") || path.startsWith("/historial-cocina")
       ? "taquero"
