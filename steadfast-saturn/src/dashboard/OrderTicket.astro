@@ -11,7 +11,7 @@ interface Props {
   priority?: boolean;
   hidden?: boolean;
   actionLabel?: string;
-  elapsedMinutes?: number;
+  createdAt: string;
 }
 
 const {
@@ -20,21 +20,12 @@ const {
   priority = false,
   hidden = false,
   actionLabel = "Marcar lista",
-  elapsedMinutes = 0,
+  createdAt,
 } = Astro.props;
 ---
 
-<article class:list={["post", { prioridad: priority }]} hidden={hidden}>
+<article class:list={["post", { prioridad: priority }]} data-created-at={createdAt} hidden={hidden}>
   <span class="folio">{folio}</span>
-  <div
-    class="tiempo-servicio"
-    data-tiempo-servicio
-    data-minutos-iniciales={elapsedMinutes}
-    aria-live="off"
-  >
-    <span>Tiempo en servicio</span>
-    <strong>00:00</strong>
-  </div>
   <ul>
     {items.map((item) => (
       <li>

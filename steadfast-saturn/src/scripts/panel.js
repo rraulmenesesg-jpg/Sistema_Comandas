@@ -211,7 +211,20 @@
     actualizar();
   }
 
-  /* Plancha: al marcar lista se quita la comanda y entra la siguiente */
+  /* Semáforo visual: verde 0–5 min, amarillo >5–10 min, rojo >10 min. */
+  const actualizarSemaforo = () => {
+    $$('[data-created-at]').forEach(ticket => {
+      const createdAt = Date.parse(ticket.dataset.createdAt || '');
+      if (!Number.isFinite(createdAt)) return;
+      const minutos = Math.max(0, (Date.now() - createdAt) / 60_000);
+      ticket.classList.toggle('verde', minutos <= 5);
+      ticket.classList.toggle('amarillo', minutos > 5 && minutos <= 10);
+      ticket.classList.toggle('rojo', minutos > 10);
+    });
+  };
+  if ($('[data-created-at]')) { actualizarSemaforo(); window.setInterval(actualizarSemaforo, 30_000); }
+
+  /* Plancha: al marcar lista se quita la comanda y entra la siguiente. */
   const refrescarPlancha = () => {
     const visibles = $$('.post').filter(p => !p.hidden);
     visibles.forEach((p, i) => p.classList.toggle('prioridad', i === 0));
@@ -227,7 +240,36 @@
     refrescarPlancha();
   }));
   if ($('.plancha')) refrescarPlancha();
-
+  /* Jornada local de prototipo; al integrar Supabase, openedAt/closedAt serán timestamps del servidor. */
+  const JORNADA_KEY = 'los-pepes:jornada-activa:v1';
+  const HISTORIAL_KEY = 'los-pepes:jornadas:v1';
+  const leerJSON = (key, fallback) => { try { return JSON.parse(localStorage.getItem(key) || 'null') ?? fallback; } catch { return fallback; } };
+  const guardarJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
+  const fechaJornada = value => value ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'America/Mexico_City' }).format(new Date(value)) : 'Sin jornada abierta';
+  const leerJornada = () => leerJSON(JORNADA_KEY, null);
+  function abrirJornada() {
+    const activa = leerJornada();
+    if (activa && !activa.closedAt) return activa;
+    const historial = leerJSON(HISTORIAL_KEY, []);
+    const numero = (historial[0]?.numero || activa?.numero || 0) + 1;
+    const nueva = { numero, openedAt: new Date().toISOString(), closedAt: null };
+    guardarJSON(JORNADA_KEY, nueva);
+    return nueva;
+  }
+  function cerrarJornada() {
+    const activa = leerJornada();
+    if (!activa || activa.closedAt) return false;
+    activa.closedAt = new Date().toISOString();
+    const historial = leerJSON(HISTORIAL_KEY, []);
+    guardarJSON(HISTORIAL_KEY, [activa, ...historial]);
+    guardarJSON(JORNADA_KEY, activa);
+    return true;
+  }
+  const jornada = leerJornada();
+  $('[data-jornada]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Jornada ' + String(jornada.numero).padStart(3, '0') + ' · ' + fechaJornada(jornada.openedAt) : 'Sin jornada activa'; });
+  $('[data-jornada-fecha]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Fecha de apertura: ' + fechaJornada(jornada.openedAt) : 'No hay una jornada abierta.'; });
+  $('.enviar').forEach(link => link.addEventListener('click', () => { if (link.getAttribute('aria-disabled') !== 'true') abrirJornada(); }));
+  $('[data-cerrar-jornada]').forEach(link => link.addEventListener('click', event => { if (!$('#reviso')?.checked) { event.preventDefault(); return; } cerrarJornada(); }));
   /* Resumen: filtro de productos más vendidos */
   $$('.chip[data-filtro]').forEach(chip => chip.addEventListener('click', () => {
     $$('.chip[data-filtro]').forEach(c => c.classList.toggle('activa', c === chip));

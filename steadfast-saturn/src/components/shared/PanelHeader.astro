@@ -17,7 +17,7 @@ const isActive = (href: string) => currentPath.replace(/\/$/, "") === href.repla
     {links.map(([label, href]) => <a href={href} aria-current={isActive(href) ? "page" : undefined}>{label}</a>)}
   </nav>
   <div class="topbar-der">
-    {role === "mesero" && <span class="jornada">Jornada activa</span>}
+    {role === "mesero" && <span class="jornada" data-jornada>Jornada activa</span>}
     <a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a>
   </div>
 </header>

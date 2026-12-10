@@ -56,7 +56,7 @@ function renderComandas() {
         <td>${escapeHTML(comanda.tipo)}</td>
         <td><span class="etiqueta ${comanda.estado === "En preparación" ? "amarilla" : "neutra"}">${escapeHTML(comanda.estado)}</span></td>
         <td>${money(comanda.total)}</td>
-        <td><a class="boton secundario" href="${detailPath}?folio=${encodeURIComponent(comanda.folio)}">Ver detalle</a></td>
+        <td class="acciones-tabla"><a class="boton secundario" href="${detailPath}?folio=${encodeURIComponent(comanda.folio)}">Ver detalle</a>${comanda.estado === "Pago pendiente" ? `<a class="boton" href="${rolAdmin ? "/admin" : "/mesero"}/mixto?folio=${encodeURIComponent(comanda.folio)}">Cobro mixto</a>` : ""}</td>
       </tr>`).join("") : '<tr><td colspan="5" class="suave">No hay comandas registradas.</td></tr>';
   }
 

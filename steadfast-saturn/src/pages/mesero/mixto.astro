@@ -9,13 +9,13 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 </header>
 <main class="contenido-panel">
 <a class="volver" href="/mesero/entrega"><span aria-hidden="true" class="ico i-izquierda"></span> Entrega</a>
-<div class="cobro" data-cobro="" data-total="150">
+<div class="cobro" data-cobro="" data-total="">
 <section class="tarjeta pila">
 <nav aria-label="Método de pago" class="metodos"><a href="/mesero/cobro">Efectivo</a><a href="/mesero/transferencia">Transferencia</a><a href="/mesero/tarjeta">Tarjeta</a><a href="/mesero/mixto" aria-current=page>Mixto</a></nav>
-<div class="dos-campos"><div class="campo"><label for="efectivo">En efectivo</label><input id="efectivo" min="0" step="0.01" inputmode="decimal" type="number" value="100"/></div><div class="campo"><label for="resto" data-resto-label>Por transferencia</label><input id="resto" min="0" step="0.01" inputmode="decimal" type="number" value="50"/></div></div><div class="resto-por">El resto por:</div><div class="chips" role="group" aria-label="Resto por"><label><input checked="" name="resto-por" value="transferencia" type="radio"/><span>Transferencia</span></label><label><input name="resto-por" value="tarjeta" type="radio"/><span>Tarjeta</span></label></div><label class="opcion"><input data-verifica="" type="checkbox"/> Verifiqué manualmente el pago</label>
+<div class="dos-campos"><div class="campo"><label for="efectivo">En efectivo</label><input id="efectivo" min="0" step="0.01" inputmode="decimal" type="number" value=""/></div><div class="campo"><label for="resto" data-resto-label>Por transferencia</label><input id="resto" min="0" step="0.01" inputmode="decimal" type="number" value=""/></div></div><div class="resto-por">El resto por:</div><div class="chips" role="group" aria-label="Resto por"><label><input checked="" name="resto-por" value="transferencia" type="radio"/><span>Transferencia</span></label><label><input name="resto-por" value="tarjeta" type="radio"/><span>Tarjeta</span></label></div><label class="opcion"><input data-verifica="" type="checkbox"/> Verifiqué manualmente el pago</label>
 </section>
 <aside class="cobro-der">
-<div class="total"><small>#017 · Total a cobrar</small><p class="cifra">$150.00</p></div>
+<div class="total"><small>#017 · Total a cobrar</small><p class="cifra" data-total-formateado>$0.00</p></div>
 <div class="cambio" data-cambio-box=""><small data-cambio-et="">Cambio</small><p class="cifra" data-cambio="">$0.00</p></div>
 <a class="boton grande" data-registrar="" href="/mesero/pagada" data-pagada="/mesero/pagada" data-parcial="/mesero/parcial">Registrar pago</a>
 </aside>
