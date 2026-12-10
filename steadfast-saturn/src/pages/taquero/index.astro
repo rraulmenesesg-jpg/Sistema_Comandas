@@ -6,7 +6,7 @@ const orders = [
   {
     folio: "#018",
     priority: true,
-    createdAt: new Date(Date.now() - 4 * 60_000).toISOString(),
+    elapsedMinutes: 4,
     items: [
       { quantity: 2, name: "Pastor", note: "Sin cebolla" },
       { quantity: 1, name: "Gringa" },
@@ -15,17 +15,17 @@ const orders = [
   },
   {
     folio: "#019",
-    createdAt: new Date(Date.now() - 11 * 60_000).toISOString(),
+    elapsedMinutes: 11,
     items: [{ quantity: 2, name: "Gringa", note: "Sin cilantro" }],
   },
   {
     folio: "#020",
-    createdAt: new Date(Date.now() - 18 * 60_000).toISOString(),
+    elapsedMinutes: 18,
     items: [{ quantity: 3, name: "Bistec" }],
   },
   {
     folio: "#021",
-    createdAt: new Date(Date.now() - 2 * 60_000).toISOString(),
+    elapsedMinutes: 2,
     hidden: true,
     items: [
       { quantity: 4, name: "Pastor" },
@@ -34,7 +34,7 @@ const orders = [
   },
   {
     folio: "#022",
-    createdAt: new Date(Date.now() - 7 * 60_000).toISOString(),
+    elapsedMinutes: 7,
     hidden: true,
     items: [
       { quantity: 1, name: "Quesadilla" },

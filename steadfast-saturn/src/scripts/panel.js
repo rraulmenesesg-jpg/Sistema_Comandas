@@ -176,8 +176,13 @@
   /* Semáforo visual: verde 0–5 min, amarillo >5–10 min, rojo >10 min. */
   const actualizarSemaforo = () => {
     $$('[data-created-at]').forEach(ticket => {
-      const createdAt = Date.parse(ticket.dataset.createdAt || '');
-      if (!Number.isFinite(createdAt)) return;
+      let createdAt = Date.parse(ticket.dataset.createdAt || '');
+      if (!Number.isFinite(createdAt)) {
+        const minutosDemo = Number(ticket.dataset.minutosDemo);
+        if (!Number.isFinite(minutosDemo)) return;
+        createdAt = Date.now() - minutosDemo * 60_000;
+        ticket.dataset.createdAt = new Date(createdAt).toISOString();
+      }
       const minutos = Math.max(0, (Date.now() - createdAt) / 60_000);
       ticket.classList.toggle('verde', minutos <= 5);
       ticket.classList.toggle('amarillo', minutos > 5 && minutos <= 10);
