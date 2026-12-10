@@ -1,0 +1,17 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Solicitud | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/nueva">Nueva</a><a href="/listas">Por cobrar</a></nav>
+<div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<div class="grid dos"><section class="tarjeta pila"><span class="etiqueta verde grande-et" style="justify-self:start">Aceptada</span>
+<h2>Conserva el folio #020</h2><p class="suave">Se aceptó el ajuste de cantidad y los cambios en productos sin mover el folio.</p></section>
+<section class="tarjeta pila"><span class="etiqueta roja grande-et" style="justify-self:start">Rechazada</span>
+<h2>La comanda ya avanzó</h2><p class="suave">Está en posición 1 o 2: ya no se pueden agregar, quitar o editar productos.</p></section></div>
+<a class="boton grande centrado" href="/mesero">Volver a comandas</a>
+</main>
+</PanelLayout>

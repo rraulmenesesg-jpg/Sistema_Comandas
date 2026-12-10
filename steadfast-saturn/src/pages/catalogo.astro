@@ -1,0 +1,16 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Catálogo | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo" aria-current="page">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<div class="familias"><section class="tarjeta"><div class="fila"><h3>Tacos</h3><span class="etiqueta verde">Activa</span></div><a class="enlace" href="#tacos">Ver platillos</a></section><section class="tarjeta"><div class="fila"><h3>Especialidades</h3><span class="etiqueta verde">Activa</span></div><a class="enlace" href="#especiales">Ver platillos</a></section><section class="tarjeta"><div class="fila"><h3>Bebidas</h3><span class="etiqueta verde">Activa</span></div><a class="enlace" href="#bebidas">Ver platillos</a></section></div>
+<section class="tarjeta" id="platillos"><div class="fila"><h2>Platillos</h2><div class="grupo">
+<a class="boton secundario" href="/categorias">Categorías</a><a class="boton" href="/platillo-nuevo"><span aria-hidden="true" class="ico i-mas"></span> Nuevo platillo</a></div></div><hr/>
+<div class="tabla"><table><thead><tr><th>Categoría</th><th>Platillo</th><th>Precio</th><th>Estado</th><th></th></tr></thead><tbody><tr id="tacos"><td>Tacos</td><td><strong>Pastor</strong></td><td>$25.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr><tr><td>Tacos</td><td><strong>Bistec</strong></td><td>$30.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr><tr><td>Tacos</td><td><strong>Suadero</strong></td><td>$30.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr><tr id="especiales"><td>Especialidades</td><td><strong>Gringa</strong></td><td>$60.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr><tr><td>Especialidades</td><td><strong>Quesadilla</strong></td><td>$40.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr><tr id="bebidas"><td>Bebidas</td><td><strong>Agua fresca</strong></td><td>$25.00</td><td><span class="etiqueta verde">Activo</span></td><td class="derecha"><a class="enlace" href="/platillo">Editar</a></td></tr></tbody></table></div></section>
+</main>
+</PanelLayout>

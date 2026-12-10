@@ -1,0 +1,16 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Finalizar jornada | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/admin" aria-current="page">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<section class="tarjeta cierre-caja centrado"><h2 class="titulo">Finalizar jornada 024</h2>
+<p class="suave">Al cerrar se genera el resumen y ya no se puede modificar.</p>
+<label class="opcion"><input id="reviso" type="checkbox"/> Confirmo jornada finalizada</label>
+<a class="boton peligro grande" data-requiere="#reviso" href="/resumen">Cerrar jornada</a></section>
+</main>
+</PanelLayout>

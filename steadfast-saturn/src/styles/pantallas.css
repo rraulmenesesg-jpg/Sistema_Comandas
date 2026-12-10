@@ -1,0 +1,148 @@
+/* 05. Acceso, comandero, plancha y reportes */
+.acceso {
+  max-width: 1220px;
+  margin: 32px auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  min-height: calc(100svh - 64px);
+}
+.portada {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: var(--blanco);
+  border-radius: 30px 0 0 30px;
+  padding: clamp(28px,5vw,65px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 30px;
+  background:
+    radial-gradient(circle at 15% 16%, #f8c84822 0 90px, transparent 91px),
+    radial-gradient(circle at 84% 24%, #ffffff0e 0 75px, transparent 76px),
+    radial-gradient(circle at 74% 78%, #d8387820 0 120px, transparent 121px),
+    linear-gradient(145deg, #4b2f52 0%, #38253A 50%, #5a2854 100%);
+}
+.portada::before {
+  content: '✿';
+  position: absolute;
+  z-index: -1;
+  right: 6%;
+  top: 16px;
+  font-size: 150px;
+  line-height: 1;
+  color: #f8c84820;
+  text-shadow:
+    -72px 80px 0 #ffffff12,
+    -230px 24px 0 #f8982822,
+    -275px 225px 0 #d8387820,
+    -30px 250px 0 #ffffff14;
+  transform: rotate(8deg);
+}
+.portada::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 8px;
+  background: var(--gradiente);
+}
+.portada > div:first-child {
+  position: relative;
+  max-width: 550px;
+  padding: 20px 22px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 87% 18%, #f8c84818 0 22px, transparent 23px),
+    linear-gradient(180deg, #ffffff15 0%, #ffffff0d 100%);
+  border: 1px solid #ffffff17;
+}
+.portada > div:first-child::after {
+  content: '✿ ✿';
+  position: absolute;
+  right: 18px;
+  top: 14px;
+  color: #f9cf7652;
+  font-size: 1rem;
+  letter-spacing: 10px;
+}
+.portada > div:last-child {
+  align-self: flex-start;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff10 0%, #ffffff08 100%);
+  border: 1px solid #ffffff16;
+}
+.portada .logo-grande {
+  width: min(250px, 72%);
+  margin: 0 auto;
+  padding: 8px 10px 20px;
+  object-fit: contain;
+  object-position: center center;
+  filter: drop-shadow(0 14px 22px #00000028);
+  background: radial-gradient(circle at 50% 52%, #ffffff18 0 38%, transparent 72%);
+}
+.portada h1 { font-size: clamp(2.5rem,5vw,4.7rem); }
+.portada h1 span {
+  color: var(--amarillo);
+  background: linear-gradient(90deg, var(--amarillo) 0%, #ffd87e 40%, #fff2bf 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.portada p { color: #f0d8e5; margin-top: 12px; }
+.acceso-panel {
+  display: grid;
+  align-content: center;
+  background: linear-gradient(180deg, #ffffff 0%, #fffdfa 100%);
+  border: 1px solid var(--borde);
+  border-radius: 0 30px 30px 0;
+  padding: clamp(24px,5vw,65px);
+  box-shadow: 0 14px 34px #352a320c;
+}
+.rol:hover { border-color: var(--morado); background: linear-gradient(180deg, #fff8fd 0%, #fff9f2 100%); }
+.productos { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.producto .precio { color: var(--morado); font-weight: 800; }
+.cantidad { display: flex; align-items: center; gap: 7px; }
+.cantidad input { max-width: 74px; }
+.total { background: linear-gradient(135deg, #432945 0%, #38253A 100%); border-radius: 18px; padding: 16px; color: var(--blanco); box-shadow: 0 12px 28px #352a3214; }
+.total small { color: #ebd8e6; }
+.ticket { border-top: 5px solid var(--exito); display: flex; flex-direction: column; gap: 14px; }
+.ticket.amarillo { border-top-color: var(--amarillo); }
+.ticket.rojo { border-top-color: var(--error); }
+.ticket .folio { font-size: 2.1rem; font-weight: 850; line-height: 1; letter-spacing: -.04em; }
+.ticket .acciones { margin-top: auto; }
+.ticket .lista li { display: flex; gap: 10px; }
+.ticket .lista b { font-size: 1.25rem; min-width: 28px; }
+.barras { display: grid; gap: 17px; margin-top: 22px; }
+.pista { background: linear-gradient(180deg, #f8f0eb 0%, #fff8f4 100%); border-radius: 999px; height: 12px; overflow: hidden; margin-top: 6px; }
+.pista span { height: 100%; display: block; border-radius: 999px; background: var(--morado); min-width: 0; }
+.pista .naranja { background: var(--naranja); }
+.pista .magenta { background: var(--magenta); }
+.pista .verde { background: var(--verde); }
+.pista .amarillo { background: var(--amarillo); }
+.pasos { display: grid; gap: 12px; }
+.paso { display: flex; gap: 12px; align-items: start; padding-bottom: 13px; border-bottom: 1px solid var(--borde); }
+.paso:last-child { border: 0; }
+@media(max-width: 800px) {
+  .acceso { grid-template-columns: 1fr; margin: 12px auto; padding: 0 12px; }
+  .portada { border-radius: 24px 24px 0 0; gap: 20px; }
+  .acceso-panel { border-radius: 0 0 24px 24px; }
+  .portada .logo-grande { width: 132px; margin: 0; padding: 4px 4px 12px; }
+  .portada::before { font-size: 98px; right: 10px; top: 44px; text-shadow: -92px 44px 0 #ffffff12, -14px 150px 0 #f898281c; }
+}
+@media(max-width: 600px) { .productos { grid-template-columns: repeat(2,minmax(0,1fr)); } .producto,.tarjeta { padding: 14px; } }
+
+/* 06. Variantes visuales de la maqueta */
+.estilo-1 { color:var(--amarillo); }
+.estilo-2 { font-size:2.4rem; }
+.estilo-3 { color:#e3cfdf; }
+.estilo-4 { margin-top:12px; }
+.estilo-5 { width:60%; }
+.estilo-6 { width:30%; }
+.estilo-7 { width:10%; }
+.estilo-8 { width:57%; }
+.estilo-9 { width:31%; }
+.estilo-10 { width:12%; }

@@ -1,0 +1,93 @@
+/* 07. Identidad · carta mexicana contemporánea */
+:root {
+  --fuente-titulo: Georgia, 'Times New Roman', serif;
+  --ciruela: #442740;
+  --papel: #fff8ed;
+  --terracota: #b84b35;
+  --rosa-suave: #f8e7ec;
+  --lila-suave: #f2e5f1;
+  --maiz-suave: #fff0d2;
+  --flor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill='%23f89828' stroke='%23b84b35' stroke-width='1.4'%3E%3Cellipse cx='50' cy='22' rx='12' ry='23'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(45 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(90 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(135 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(180 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(225 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(270 50 50)'/%3E%3Cellipse cx='50' cy='22' rx='12' ry='23' transform='rotate(315 50 50)'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='14' fill='%23f8c848' stroke='%23783878' stroke-width='2'/%3E%3C/svg%3E");
+}
+/* Acceso: contraste exterior, tipografía editorial y marca completa */
+.pagina-acceso { background: radial-gradient(ellipse at 4% 4%, #f6d5aa 0, transparent 43%), radial-gradient(ellipse at 100% 100%, #e9bdcf 0, transparent 48%), #e8d9e6; min-height:100vh; }
+.acceso { max-width:1200px; }
+.portada { justify-content:center; gap:20px; padding:clamp(28px,4.4vw,60px); background:radial-gradient(ellipse at 10% 0%, #78387870, transparent 65%),linear-gradient(145deg,#442740,#38253a 60%,#5c2d52); }
+.portada::before { content:''; inset:0; width:auto; height:auto; border:0; border-radius:0; box-shadow:none; transform:none; opacity:.30; background:var(--flor) top -30px right -25px / 150px no-repeat,var(--flor) bottom 95px left -37px / 115px no-repeat,var(--flor) bottom 26px right 24px / 54px no-repeat; }
+.portada > div:first-child { padding:0; border:0; background:none; }
+.portada > div:first-child::after,.titular > div::after { content:none; }
+.portada .sobre { color:var(--amarillo); letter-spacing:.19em; margin:0 0 15px; font-size:.73rem; }
+.portada h1 { font-family:var(--fuente-titulo); font-size:clamp(3.05rem,5.1vw,5.05rem); letter-spacing:-.065em; line-height:.99; font-weight:700; color:#fff7ea; }
+.portada h1 .punto { font-style:italic; font-weight:400; background:linear-gradient(110deg,#ffd477,#f89828 48%,#ef86b0); background-clip:text; -webkit-background-clip:text; color:transparent; }
+.portada > div:first-child > p:last-child { font-size:1.02rem; max-width:30ch; color:#f4dbe8; line-height:1.55; margin-top:18px; }
+.portada .logo-grande { width:clamp(160px,23vw,300px); max-width:90%; height:auto; padding:0; object-fit:contain; flex-shrink:0; background:none; margin:4px auto; filter:drop-shadow(0 10px 14px #20111f50); }
+.portada > div:last-child { background:none; border:0; padding:0; }
+.portada > div:last-child p { font-size:.86rem; margin-top:8px; }
+.acceso-panel { padding:clamp(24px,3.4vw,48px); gap:13px; }
+.logo-texto { width:100px; height:75px; object-fit:contain; margin:-5px 0 8px; }
+.acceso-panel h2 { font-family:var(--fuente-titulo); color:var(--ciruela); font-size:clamp(2rem,3vw,2.85rem); letter-spacing:-.055em; }
+.acceso-panel .sobre { color:var(--morado); margin-bottom:4px; }
+.roles { display:grid; gap:9px; padding-top:12px; border-top:1px solid var(--borde); }
+.rol { display:grid; grid-template-columns:44px minmax(0,1fr) 20px; align-items:center; gap:12px; padding:12px 14px; border:1px solid #e8d8cf; border-left:4px solid var(--acento); border-radius:10px 18px 18px 10px; background:var(--fondo-rol); transition:transform .15s,border-color .15s; }
+.rol-1 { --acento:var(--naranja); --fondo-rol:#fff4e2; }
+.rol-2 { --acento:var(--magenta); --fondo-rol:#fbedf1; }
+.rol-3 { --acento:var(--morado); --fondo-rol:#f4eaf5; }
+.rol .icono { width:42px; height:42px; background:var(--blanco); color:var(--morado); border-radius:13px; }
+.rol strong { font-size:1.02rem; }
+.rol small { font-size:.82rem; }
+.rol:hover { transform:translateX(3px); border-color:var(--acento); background:var(--fondo-rol); }
+.rol .flecha { color:var(--morado); justify-self:end; }
+/* Encabezado de operación y marcas secundarias */
+.encabezado::before { content:''; inset:0; width:auto; height:auto; border:0; border-radius:0; box-shadow:none; transform:none; opacity:.25; background:var(--flor) top -37px right -22px / 160px no-repeat,var(--flor) bottom -40px right 23% / 110px no-repeat; }
+.marca img.marca-emblema { width:66px; height:66px; padding:0; border-radius:0; background:none; box-shadow:none; object-fit:contain; }
+.marca img.marca-texto { width:86px; height:50px; background:none; padding:0; border-radius:0; box-shadow:none; object-fit:contain; filter:brightness(0) invert(1); }
+.marca small { display:block; font-size:.63rem; letter-spacing:.08em; }
+.titular > div { padding:7px 0; border:0; border-radius:0; background:none; box-shadow:none; }
+.titular h1 { font-family:var(--fuente-titulo); font-size:clamp(2.25rem,4.3vw,3.55rem); letter-spacing:-.045em; color:#fff7ea; }
+.titular .sobre { color:var(--amarillo); }
+.titular p { max-width:65ch; }
+.nav a { border-radius:8px; }
+.nav a[aria-current=page] { background:var(--maiz-suave); color:#6a3659; box-shadow:inset 0 -3px var(--naranja); }
+.ruta { padding-block:15px 0; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+.ruta-izq { display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+.salto { display:inline-flex; align-items:center; justify-content:center; gap:6px; font-size:.83rem; font-weight:700; color:var(--morado); border-radius:8px; padding:8px 10px; border:1px solid #e2cedf; background:#fffdf9; }
+.salto:hover { background:var(--lila-suave); }
+.ruta-actual { color:var(--suave); font-size:.82rem; }
+.ruta-actual::before { content:'/'; margin-right:10px; color:var(--morado); }
+.contenido { padding-top:18px; }
+.pie { align-items:center; }
+.pie-marca { width:66px; height:47px; object-fit:contain; }
+/* Carta operativa: familias, iconos y precios legibles, sin elementos de venta ficticios */
+.carta-intro { position:relative; padding:20px 100px 20px 20px; margin:0; background:var(--papel); border:1px solid #e9d4bb; border-left:5px solid var(--naranja); border-radius:5px 20px 20px 5px; }
+.carta-intro h2,.carta-admin h2 { font-family:var(--fuente-titulo); font-size:2.2rem; color:var(--ciruela); }
+.carta-marca { width:78px; height:64px; object-fit:contain; }
+.carta-intro .carta-marca { position:absolute; right:14px; top:50%; transform:translateY(-50%); }
+.pestanas { align-items:center; }
+.pestanas a { display:inline-flex; align-items:center; gap:6px; border-radius:10px; padding:9px 12px; }
+.pestanas .salto-borrador { color:white; background:var(--morado); border-color:var(--morado); margin-left:auto; }
+.familia { scroll-margin-top:15px; --familia:var(--terracota); --fondo-familia:var(--maiz-suave); }
+.familia-especiales { --familia:var(--morado); --fondo-familia:var(--lila-suave); }
+.familia-bebidas { --familia:#456b51; --fondo-familia:#e8efe5; }
+.familia > h3 { font-family:var(--fuente-titulo); font-size:1.5rem; color:var(--familia); margin:5px 0 10px; padding-bottom:8px; border-bottom:2px solid var(--fondo-familia); display:flex; align-items:center; gap:8px; }
+.productos { gap:10px; }
+.producto { min-width:0; display:grid; gap:8px; padding:13px; border:1px solid #eadbcf; background:#fff; border-radius:12px; box-shadow:0 5px 12px #352a3207; }
+.producto-icono { min-height:72px; display:grid; place-items:center; background:var(--fondo-familia,var(--maiz-suave)); border-radius:8px; color:var(--familia,var(--terracota)); }
+.producto-icono .ico { width:42px; height:42px; }
+.carta-platillo h3 { font-size:1.08rem; }
+.carta-platillo > small { font-size:.7rem; text-transform:uppercase; letter-spacing:.065em; }
+.carta-platillo .precio { color:var(--ciruela); font-size:1.15rem; font-weight:800; }
+.carta-platillo .boton { min-height:38px; min-width:38px; padding:7px; border-radius:9px; background:var(--fondo-familia); color:var(--familia); }
+.categorias-carta .tarjeta { border-top:4px solid var(--naranja); }
+.categorias-carta .tarjeta:nth-child(2) { border-top-color:var(--magenta); }
+.categorias-carta .tarjeta:nth-child(3) { border-top-color:var(--verde); }
+.categorias-carta h3 { display:flex; align-items:center; gap:8px; }
+.categorias-carta .ico { color:var(--morado); }
+.carta-admin { padding:0 4px; }
+.ticket .nota { background:var(--papel); padding:9px 11px; border-radius:10px; color:var(--suave); font-size:.85rem; }
+@media(min-width:1001px) { #borrador { position:sticky; top:16px; } }
+@media(max-width:800px) { .portada { gap:18px; } .portada .logo-grande { width:155px; margin:0 auto; } .portada h1 { font-size:clamp(2.7rem,10vw,4rem); } .acceso-panel { padding:25px; } }
+@media(max-width:600px) { .marca img.marca-emblema { width:50px; height:50px; } .marca img.marca-texto { width:68px; height:39px; } .ruta-actual { display:none; } .salto { font-size:.76rem; } .pestanas .salto-borrador { margin-left:0; } .carta-intro { padding:16px 80px 16px 14px; } .carta-intro .carta-marca { width:60px; } .carta-intro h2 { font-size:1.9rem; } .producto { padding:10px; } .producto-icono { min-height:64px; } .pie { gap:10px; } }
+
+.categorias-carta .salto { margin-top:14px; }
+#platillos tr:target { background:var(--maiz-suave); }
+#platillos tr { scroll-margin-top:20px; }

@@ -1,0 +1,35 @@
+---
+import "../styles/variables.css";
+import "../styles/base.css";
+import "../styles/layout.css";
+import "../styles/componentes.css";
+import "../styles/pantallas.css";
+import "../styles/iconos.css";
+import "../styles/identidad.css";
+import "../styles/panel.css";
+
+interface Props {
+  title: string;
+  bodyClass?: string;
+}
+
+const { title, bodyClass = "panel" } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#38253A" />
+    <meta name="description" content="Sistema operativo de comandas de Taquería Los Pepes." />
+    <link rel="icon" href="/isotipo_principal.ico" />
+    <title>{title} | Taquería Los Pepes</title>
+  </head>
+  <body class={bodyClass}>
+    <slot />
+    <script>
+      import "../scripts/panel.js";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Entrega | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas" aria-current="page">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<a class="volver" href="/admin-listas"><span aria-hidden="true" class="ico i-izquierda"></span> Por cobrar</a>
+<section class="tarjeta pila centrado">
+<div class="fila"><h2>#017 entregada</h2><span class="etiqueta amarilla grande-et">Pago pendiente</span></div>
+<div class="suma"><span>Por cobrar</span><strong>$150.00</strong></div>
+<a class="boton grande" href="/admin-cobro">Cobrar</a>
+<a class="boton peligro" href="/admin-cancelar-entrega">Cancelar antes de pagar</a>
+</section>
+</main>
+</PanelLayout>

@@ -1,0 +1,17 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Cancelar | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/nueva">Nueva</a><a href="/listas">Por cobrar</a></nav>
+<div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<a class="volver" href="/detalle-19"><span aria-hidden="true" class="ico i-izquierda"></span> Atrás</a>
+<section class="tarjeta pila centrado"><h2>Cancelar #019</h2>
+<div class="campo"><label for="motivo">Motivo</label><textarea id="motivo" placeholder="Escribe el motivo" rows="2"></textarea></div>
+<label class="opcion"><input id="confirma" type="checkbox"/> Confirmo la cancelación</label>
+<a class="boton peligro grande" data-requiere="#confirma" href="/mesero">Cancelar comanda</a></section>
+</main>
+</PanelLayout>

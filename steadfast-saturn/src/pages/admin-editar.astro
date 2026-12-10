@@ -1,0 +1,25 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Modificar comanda | Los Pepes" bodyClass="panel ">
+<header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero" aria-current="page">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav><div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
+<main class="contenido-panel">
+<a class="volver" href="/admin-detalle-20"><span aria-hidden="true" class="ico i-izquierda"></span> Comanda #020</a>
+<section class="tarjeta pila centrado"><h2>Modificar #020</h2>
+<p class="suave">Ahora puedes ajustar cantidades, agregar nuevos tacos o quitar productos de la comanda antes de que avance en la fila.</p>
+<div class="edicion-grid">
+  <div class="campo"><label for="cant">Bistec · nueva cantidad</label><input id="cant" min="1" type="number" value="3"/></div>
+  <section class="mod-lista"><h3>Agregar productos</h3>
+    <label class="mod-op"><input type="checkbox"/><span><strong>Pastor</strong><small class="mod-sub">Agregar a la comanda</small></span><span>$25</span><input min="1" type="number" value="1"/></label>
+    <label class="mod-op"><input type="checkbox" checked=""/><span><strong>Suadero</strong><small class="mod-sub">Agregar a la comanda</small></span><span>$30</span><input min="1" type="number" value="2"/></label>
+  </section>
+  <section class="mod-lista"><h3>Quitar productos</h3>
+    <label class="mod-op"><input type="checkbox"/><span><strong>Bistec</strong><small class="mod-sub">Eliminar este producto</small></span><span>$90</span><input min="0" type="number" value="0"/></label>
+    <label class="mod-op"><input type="checkbox"/><span><strong>Agua fresca</strong><small class="mod-sub">Si hubiera sido agregada</small></span><span>$25</span><input min="0" type="number" value="0"/></label>
+  </section>
+  <div class="campo"><label for="mot">Detalle del cambio</label><textarea id="mot" rows="3" placeholder="Ej. quitar 1 bistec y agregar 2 suadero"></textarea></div>
+</div>
+<a class="boton grande" href="/admin-solicitud">Enviar solicitud</a></section>
+</main>
+</PanelLayout>

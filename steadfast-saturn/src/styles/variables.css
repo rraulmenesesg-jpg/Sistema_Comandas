@@ -1,0 +1,25 @@
+/* 01. Identidad visual · Guía Visual Los Pepes */
+:root {
+  --naranja: #F89828;
+  --magenta: #D83878;
+  --morado: #783878;
+  --amarillo: #F8C848;
+  --verde: #687868;
+  --crema: #FFFAF3;
+  --blanco: #FFFFFF;
+  --texto: #352A32;
+  --suave: #756B72;
+  --borde: #E9DED4;
+  --oscuro: #38253A;
+  --exito: #276348;
+  --fondo-exito: #E7F3E9;
+  --alerta: #865309;
+  --fondo-alerta: #FFF1CE;
+  --error: #A92B47;
+  --fondo-error: #FCE8ED;
+  --fondo-morado: #F4EAF5;
+  --gradiente: linear-gradient(135deg, var(--naranja), var(--magenta));
+  --radio: 20px;
+  --sombra: 0 8px 30px #352a3209;
+  --fuente: 'Segoe UI', system-ui, sans-serif;
+}

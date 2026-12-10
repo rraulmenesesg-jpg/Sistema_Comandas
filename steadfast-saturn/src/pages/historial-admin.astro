@@ -1,0 +1,13 @@
+---
+import PanelLayout from "../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Historial | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin" aria-current="page">Historial</a></nav>
+<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<div class="jornadas"><a class="jornada-card" href="/resumen"><div class="fila"><h3>Jornada 024</h3><small>8 dic</small></div><dl><dt>Vendido</dt><dd>$8,450</dd><dt>Cobrado</dt><dd>$7,940</dd><dt>Comandas</dt><dd>68</dd></dl></a><a class="jornada-card" href="/resumen"><div class="fila"><h3>Jornada 023</h3><small>7 dic</small></div><dl><dt>Vendido</dt><dd>$7,920</dd><dt>Cobrado</dt><dd>$7,920</dd><dt>Comandas</dt><dd>61</dd></dl></a><a class="jornada-card" href="/resumen"><div class="fila"><h3>Jornada 022</h3><small>6 dic</small></div><dl><dt>Vendido</dt><dd>$9,105</dd><dt>Cobrado</dt><dd>$9,105</dd><dt>Comandas</dt><dd>74</dd></dl></a><a class="jornada-card" href="/resumen"><div class="fila"><h3>Jornada 021</h3><small>5 dic</small></div><dl><dt>Vendido</dt><dd>$6,870</dd><dt>Cobrado</dt><dd>$6,870</dd><dt>Comandas</dt><dd>52</dd></dl></a></div>
+</main>
+</PanelLayout>

@@ -5,7 +5,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const money = n => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const bloquear = (el, si) => el.setAttribute('aria-disabled', si ? 'true' : 'false');
+  const bloquear = (el, si) => el && el.setAttribute('aria-disabled', si ? 'true' : 'false');
 
   /* Botones que esperan una confirmación (checkbox) */
   $$('[data-requiere]').forEach(btn => {
@@ -20,22 +20,56 @@
     if (b) e.preventDefault();
   });
 
-  /* Nueva comanda: contador por producto */
+  /* Nueva comanda: contador por producto, filtros y notas rápidas */
   const carta = $('.carta');
   if (carta) {
     const prods = $$('.prod', carta).map(el => ({
-      el, id: el.dataset.id, nombre: el.dataset.nombre, precio: +el.dataset.precio,
-      qty: +el.dataset.qty || 0, nota: el.dataset.nota || '', abierta: false
+      el,
+      id: el.dataset.id,
+      cat: el.dataset.cat || 'Todos',
+      nombre: el.dataset.nombre,
+      precio: +el.dataset.precio,
+      qty: +el.dataset.qty || 0,
+      nota: el.dataset.nota || '',
+      abierta: false
     }));
-    const lineas = $('.lineas'), total = $('[data-total]'), enviar = $('.enviar');
+    const lineas = $('.lineas');
+    const total = $('[data-total]');
+    const enviar = $('.enviar');
+    const resumenFiltro = $('[data-resumen-filtro]');
+    const notasRapidas = ['Sin cebolla', 'Sin cilantro', 'Con todo', 'Con queso'];
+    let filtroActual = 'todos';
+
     const por = id => prods.find(p => p.id === id);
+
+    const conteoCats = { todos: prods.length };
+    prods.forEach(p => { conteoCats[p.cat] = (conteoCats[p.cat] || 0) + 1; });
+    const filtros = $$('[data-filtro-prod]');
+
+    function filtrar() {
+      prods.forEach(p => { p.el.hidden = filtroActual !== 'todos' && p.cat !== filtroActual; });
+      filtros.forEach(btn => {
+        const key = btn.dataset.filtroProd;
+        const activo = key === filtroActual;
+        btn.classList.toggle('activa', activo);
+        btn.setAttribute('aria-pressed', String(activo));
+        const badge = btn.querySelector('[data-cat-num]');
+        if (badge) badge.textContent = conteoCats[key] || 0;
+      });
+      if (resumenFiltro) {
+        const nombre = filtroActual === 'todos' ? 'Todos los productos' : filtroActual;
+        resumenFiltro.textContent = nombre + ' · ' + (conteoCats[filtroActual] || 0) + ' opciones';
+      }
+    }
 
     function pintar() {
       let suma = 0, n = 0;
       prods.forEach(p => {
         p.el.classList.toggle('activo', p.qty > 0);
         $('.cant', p.el).textContent = p.qty;
-        suma += p.qty * p.precio; n += p.qty;
+        $('.menos', p.el).disabled = p.qty === 0;
+        suma += p.qty * p.precio;
+        n += p.qty;
       });
       const act = prods.filter(p => p.qty > 0);
       lineas.innerHTML = act.length ? act.map(p => `
@@ -47,22 +81,50 @@
             <button type="button" class="mini mas-m" data-mas="${p.id}" aria-label="Agregar uno">+</button>
             <button type="button" class="nota-btn" data-nota="${p.id}">${p.nota || p.abierta ? 'Editar nota' : '+ Nota'}</button>
           </div>
-          ${p.abierta ? `<input class="nota-in" data-nota-in="${p.id}" value="${esc(p.nota)}" placeholder="Ej. sin cebolla">` : (p.nota ? `<span class="nota-ver">${esc(p.nota)}</span>` : '')}
+          ${p.nota ? `<span class="nota-ver">${esc(p.nota)}</span>` : ''}
+          ${p.abierta ? `<div class="nota-opciones">${notasRapidas.map(nota => `<button type="button" class="nota-chip${p.nota === nota ? ' activa' : ''}" data-setnota="${p.id}" data-valor="${nota}">${nota}</button>`).join('')}<button type="button" class="nota-chip clara" data-clearnota="${p.id}">Quitar nota</button></div>` : ''}
         </li>`).join('') : '<li class="vacio">Toca + para agregar productos</li>';
       total.textContent = money(suma);
       bloquear(enviar, n === 0);
     }
 
     document.addEventListener('click', e => {
-      const mas = e.target.closest('[data-mas]'), menos = e.target.closest('[data-menos]'), nota = e.target.closest('[data-nota]');
-      if (mas) { por(mas.dataset.mas).qty++; pintar(); }
-      else if (menos) { const p = por(menos.dataset.menos); p.qty = Math.max(0, p.qty - 1); if (!p.qty) { p.nota = ''; p.abierta = false; } pintar(); }
-      else if (nota) { const p = por(nota.dataset.nota); p.abierta = true; pintar(); const i = $(`[data-nota-in="${p.id}"]`); if (i) i.focus(); }
+      const filtro = e.target.closest('[data-filtro-prod]');
+      const mas = e.target.closest('[data-mas]');
+      const menos = e.target.closest('[data-menos]');
+      const nota = e.target.closest('[data-nota]');
+      const setNota = e.target.closest('[data-setnota]');
+      const clearNota = e.target.closest('[data-clearnota]');
+      if (filtro) {
+        filtroActual = filtro.dataset.filtroProd;
+        filtrar();
+        carta.scrollTop = 0;
+      } else if (mas) {
+        por(mas.dataset.mas).qty++;
+        pintar();
+      } else if (menos) {
+        const p = por(menos.dataset.menos);
+        p.qty = Math.max(0, p.qty - 1);
+        if (!p.qty) { p.nota = ''; p.abierta = false; }
+        pintar();
+      } else if (nota) {
+        const p = por(nota.dataset.nota);
+        prods.forEach(x => { if (x !== p) x.abierta = false; });
+        p.abierta = !p.abierta;
+        pintar();
+      } else if (setNota) {
+        const p = por(setNota.dataset.setnota);
+        p.nota = setNota.dataset.valor;
+        p.abierta = false;
+        pintar();
+      } else if (clearNota) {
+        const p = por(clearNota.dataset.clearnota);
+        p.nota = '';
+        p.abierta = false;
+        pintar();
+      }
     });
-    document.addEventListener('input', e => {
-      const i = e.target.closest('[data-nota-in]');
-      if (i) por(i.dataset.notaIn).nota = i.value;
-    });
+    filtrar();
     pintar();
   }
 
@@ -107,15 +169,21 @@
   }
 
   /* Plancha: al marcar lista se quita la comanda y entra la siguiente */
+  const refrescarPlancha = () => {
+    const visibles = $$('.post').filter(p => !p.hidden);
+    visibles.forEach((p, i) => p.classList.toggle('prioridad', i === 0));
+    const vacia = $('.vacia');
+    if (vacia) vacia.hidden = visibles.length > 0;
+  };
   $$('[data-lista]').forEach(btn => btn.addEventListener('click', () => {
     const post = btn.closest('.post');
     if (!post) return;
     post.remove();
     const sig = $('.post[hidden]');
     if (sig) sig.hidden = false;
-    const vacia = $('.vacia');
-    if (vacia && !$('.post')) vacia.hidden = false;
+    refrescarPlancha();
   }));
+  if ($('.plancha')) refrescarPlancha();
 
   /* Resumen: filtro de productos más vendidos */
   $$('.chip[data-filtro]').forEach(chip => chip.addEventListener('click', () => {
