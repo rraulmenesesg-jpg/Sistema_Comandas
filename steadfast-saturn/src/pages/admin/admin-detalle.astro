@@ -6,7 +6,7 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
   <header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav><div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
   <main class="contenido-panel">
     <a class="volver" href="/admin-mesero"><span aria-hidden="true" class="ico i-izquierda"></span> Comandas</a>
-    <div class="detalle" data-detalle-comanda="#018">
+    <div class="detalle" data-detalle-comanda data-id-comanda>
       <section class="tarjeta pila">
         <div class="fila"><h2 data-comanda-encabezado>Detalle de comanda</h2><span class="etiqueta grande-et" data-comanda-estado>Estado pendiente</span></div>
         <ul class="items" data-comanda-items><li class="suave">Cargando detalle…</li></ul>
@@ -14,7 +14,7 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
       </section>
       <section class="tarjeta acciones-col">
         <a class="boton grande" href="/admin-editar">Solicitar modificación</a>
-        <a class="boton peligro grande" href="/admin-cancelar-018">Cancelar comanda</a>
+        <a class="boton peligro grande" href="/admin-cancelar?id=${encodeURIComponent(comandaId)}">Cancelar comanda</a>
       </section>
     </div>
   </main>
