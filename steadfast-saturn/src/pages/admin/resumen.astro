@@ -1,22 +1,33 @@
 ---
-import PanelLayout from "../layouts/PanelLayout.astro";
+import PanelLayout from "../../layouts/PanelLayout.astro";
+import StatusBadge from "../../components/ui/StatusBadge.astro";
 ---
 
-<PanelLayout title="Jornada finalizada | Los Pepes" bodyClass="panel ">
-<header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin" aria-current="page">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
-<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
-</header>
-<main class="contenido-panel">
-<div class="cab-resumen"><h2 class="titulo">Jornada 024 · 8 dic</h2><span class="etiqueta verde grande-et">Jornada finalizada</span></div>
-<div class="resumen"><div class="col">
-<section class="tarjeta"><h2>Ventas por categoría</h2><div class="barras compactas">
-<div class="fila"><strong>Tacos</strong><strong>$5,070</strong></div><div class="pista"><span class="naranja" style="width:60%"></span></div><div class="fila"><strong>Especialidades</strong><strong>$2,535</strong></div><div class="pista"><span class="magenta" style="width:30%"></span></div><div class="fila"><strong>Bebidas</strong><strong>$845</strong></div><div class="pista"><span class="verde" style="width:10%"></span></div></div></section>
-<section class="tarjeta"><h2>Cobros por método</h2><div class="barras compactas">
-<div class="fila"><strong>Efectivo</strong><strong>$4,500</strong></div><div class="pista"><span class="naranja" style="width:57%"></span></div><div class="fila"><strong>Transferencia</strong><strong>$2,440</strong></div><div class="pista"><span class="magenta" style="width:31%"></span></div><div class="fila"><strong>Tarjeta</strong><strong>$1,000</strong></div><div class="pista"><span class="verde" style="width:12%"></span></div></div></section>
-</div>
-<section class="tarjeta"><h2>Productos más vendidos</h2><div class="filtros"><button class="chip activa" data-filtro="todos" type="button">Todos</button><button class="chip" data-filtro="Tacos" type="button">Tacos</button><button class="chip" data-filtro="Especialidades" type="button">Especialidades</button><button class="chip" data-filtro="Bebidas" type="button">Bebidas</button></div>
-<div class="tabla"><table><thead><tr><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead><tbody><tr data-cat="Tacos"><td>Pastor</td><td>98</td><td>$2,450</td></tr><tr data-cat="Tacos"><td>Bistec</td><td>54</td><td>$1,620</td></tr><tr data-cat="Bebidas"><td>Agua fresca</td><td>33</td><td>$825</td></tr><tr data-cat="Tacos"><td>Suadero</td><td>31</td><td>$930</td></tr><tr data-cat="Especialidades"><td>Gringa</td><td>30</td><td>$1,800</td></tr><tr data-cat="Especialidades"><td>Quesadilla</td><td>18</td><td>$720</td></tr></tbody></table></div></section>
-</div>
-</main>
+<PanelLayout title="Jornada finalizada | Los Pepes" bodyClass="panel">
+  <main class="contenido-panel">
+    <div class="cab-resumen">
+      <h2 class="titulo">Jornada 024 · 8 dic</h2>
+      <StatusBadge label="Jornada finalizada" tone="success" />
+    </div>
+    <div class="resumen">
+      <div class="col">
+        <section class="tarjeta"><h2>Ventas por categoría</h2><div class="barras compactas">
+          <div class="fila"><strong>Tacos</strong><strong>$5,070</strong></div><div class="pista"><span class="naranja" style="width:60%"></span></div>
+          <div class="fila"><strong>Especialidades</strong><strong>$2,535</strong></div><div class="pista"><span class="magenta" style="width:30%"></span></div>
+          <div class="fila"><strong>Bebidas</strong><strong>$845</strong></div><div class="pista"><span class="verde" style="width:10%"></span></div>
+        </div></section>
+        <section class="tarjeta"><h2>Cobros por método</h2><div class="barras compactas">
+          <div class="fila"><strong>Efectivo</strong><strong>$4,500</strong></div><div class="pista"><span class="naranja" style="width:57%"></span></div>
+          <div class="fila"><strong>Transferencia</strong><strong>$2,440</strong></div><div class="pista"><span class="magenta" style="width:31%"></span></div>
+          <div class="fila"><strong>Tarjeta</strong><strong>$1,000</strong></div><div class="pista"><span class="verde" style="width:12%"></span></div>
+        </div></section>
+      </div>
+      <section class="tarjeta"><h2>Productos más vendidos</h2>
+        <div class="filtros"><button class="chip activa" data-filtro="todos" type="button">Todos</button><button class="chip" data-filtro="Tacos" type="button">Tacos</button><button class="chip" data-filtro="Especialidades" type="button">Especialidades</button><button class="chip" data-filtro="Bebidas" type="button">Bebidas</button></div>
+        <div class="tabla"><table><thead><tr><th>Producto</th><th>Unidades</th><th>Ventas</th></tr></thead><tbody>
+          <tr data-cat="Tacos"><td>Pastor</td><td>98</td><td>$2,450</td></tr><tr data-cat="Tacos"><td>Bistec</td><td>54</td><td>$1,620</td></tr><tr data-cat="Bebidas"><td>Agua fresca</td><td>33</td><td>$825</td></tr><tr data-cat="Tacos"><td>Suadero</td><td>31</td><td>$930</td></tr><tr data-cat="Especialidades"><td>Gringa</td><td>30</td><td>$1,800</td></tr><tr data-cat="Especialidades"><td>Quesadilla</td><td>18</td><td>$720</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>
+  </main>
 </PanelLayout>
