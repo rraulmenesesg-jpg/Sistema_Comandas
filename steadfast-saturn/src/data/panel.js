@@ -12,8 +12,8 @@ const folioActual = params.get("folio");
 const comandoActual = comandas.find(item => String(item.folio) === String(folioActual));
 const productosPorId = new Map(productos.map(producto => [producto.id, producto]));
 const rolAdmin = location.pathname.includes("/admin/") || location.pathname.startsWith("/admin-");
-const detailPath = rolAdmin ? "/admin/admin-detalle" : "/mesero/detalle";
-const deliveryPath = rolAdmin ? "/admin/admin-entrega" : "/mesero/entrega";
+const detailPath = rolAdmin ? "/admin/detalle" : "/mesero/detalle";
+const deliveryPath = rolAdmin ? "/admin/entrega" : "/mesero/entrega";
 
 function renderCatalogo() {
   const mount = $("[data-catalogo-mount]");
@@ -107,7 +107,7 @@ function renderDetalle() {
   }
   if (total) total.textContent = money(comandoActual.total);
 
-  $$('a[href$="-cancelar"], a[href="/cancelar"], a[href="/admin-cancelar"]').forEach(link => {
+  $$('a[href$="-cancelar"], a[href="/cancelar"], a[href="/admin-cancelar"], a[href="/admin/cancelar"]').forEach(link => {
     const url = new URL(link.href, location.origin);
     url.searchParams.set("folio", comandoActual.folio);
     link.href = url.pathname + url.search;

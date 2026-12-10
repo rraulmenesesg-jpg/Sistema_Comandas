@@ -2324,3 +2324,37 @@ main.sin-pie {
     gap: 3px;
   }
 }
+
+/* Semáforo de tiempo de servicio en plancha */
+.post.verde {
+  background: #e7f3e9;
+  box-shadow: 0 10px 22px #27634818, inset 0 -22px 30px -26px #27634840;
+}
+.post.amarillo {
+  background: #fff1ce;
+  box-shadow: 0 10px 22px #86530918, inset 0 -22px 30px -26px #86530940;
+}
+.post.rojo {
+  background: #fce8ed;
+  box-shadow: 0 10px 22px #a92b4718, inset 0 -22px 30px -26px #a92b4740;
+}
+.post .tiempo-servicio {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: fit-content;
+  margin-top: 10px;
+  padding: 7px 11px;
+  border-radius: 999px;
+  background: #ffffffb8;
+  color: var(--texto);
+  font-size: .9rem;
+}
+.post .tiempo-servicio strong {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.05rem;
+}
+.post.verde .tiempo-servicio { color: #276348; }
+.post.amarillo .tiempo-servicio { color: #865309; }
+.post.rojo .tiempo-servicio { color: #a92b47; }

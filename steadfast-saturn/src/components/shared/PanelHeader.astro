@@ -5,7 +5,7 @@ interface Props {
 }
 const { role, currentPath } = Astro.props;
 const menus: Record<Props["role"], [string, string][]> = {
-  administrador: [["Cierre", "/admin/"], ["Comandas", "/admin/admin/comandas/"], ["Nueva", "/admin/admin/nueva/"], ["Por cobrar", "/admin/admin/listas/"], ["Plancha", "/admin/admin/plancha/"], ["Catálogo", "/admin/admin/catalogo/"], ["Historial", "/admin/admin/historial-admin/"]],
+  administrador: [["Cierre", "/admin/"], ["Comandas", "/admin/comandas/"], ["Nueva", "/admin/nueva/"], ["Por cobrar", "/admin/listas/"], ["Plancha", "/admin/plancha/"], ["Catálogo", "/admin/catalogo/"], ["Historial", "/admin/historial-admin/"]],
   mesero: [["Comandas", "/mesero/"], ["Nueva", "/mesero/nueva/"], ["Por cobrar", "/mesero/listas/"]],
   taquero: [["Plancha", "/taquero/"], ["Historial", "/taquero/historial-cocina/"]],
 };

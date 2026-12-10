@@ -128,43 +128,86 @@
     pintar();
   }
 
-  /* Cobro: efectivo, transferencia, tarjeta y mixto */
+  /* Cobro mixto: el cambio solo puede salir del efectivo recibido. */
   const cobro = $('[data-cobro]');
   if (cobro) {
-    const totalC = +cobro.dataset.total;
+    const totalC = Math.max(0, Number(cobro.dataset.total) || 0);
     const registrar = $('[data-registrar]');
-    const cambioBox = $('[data-cambio-box]'), cambioEt = $('[data-cambio-et]'), cambioVal = $('[data-cambio]');
+    const cambioBox = $('[data-cambio-box]');
+    const cambioEt = $('[data-cambio-et]');
+    const cambioVal = $('[data-cambio]');
     const verif = $('[data-verifica]');
-    const num = el => (el ? parseFloat(el.value) || 0 : 0);
-    const efectivo = $('#recibido'), ef = $('#efectivo'), resto = $('#resto');
-    let manual = false;
+    const num = el => Math.max(0, Number.parseFloat(el?.value) || 0);
+    const efectivo = $('#recibido');
+    const ef = $('#efectivo');
+    const resto = $('#resto');
+    const metodoResto = $$('input[name="resto-por"]');
+    const etiquetaResto = $('label[for="resto"]');
+    let restoManual = false;
 
     function actualizar() {
       let bloqueado = false;
-      if (efectivo) {
-        const dif = num(efectivo) - totalC;
-        cambioBox.classList.toggle('falta', dif < 0);
-        cambioEt.textContent = dif < 0 ? 'Faltan' : 'Cambio';
-        cambioVal.textContent = money(Math.abs(dif));
-        bloqueado = dif < 0;
-      }
+
       if (ef && resto) {
-        if (!manual) resto.value = Math.max(totalC - num(ef), 0);
-        const pagado = num(ef) + num(resto), dif = pagado - totalC;
-        cambioBox.classList.toggle('falta', dif < 0);
-        cambioEt.textContent = dif < 0 ? 'Saldo restante' : 'Cambio';
-        cambioVal.textContent = money(dif < 0 ? -dif : Math.min(dif, num(ef)));
-        registrar.firstChild.nodeValue = dif < 0 ? 'Registrar pago parcial' : 'Registrar pago';
-        registrar.setAttribute('href', dif < 0 ? registrar.dataset.parcial : registrar.dataset.pagada);
-        bloqueado = pagado <= 0;
+        const efectivoRecibido = num(ef);
+        if (!restoManual) {
+          resto.value = Math.max(totalC - efectivoRecibido, 0).toFixed(2);
+        }
+
+        const electronico = num(resto);
+        const saldoPorCubrir = Math.max(totalC - electronico, 0);
+        const excedenteElectronico = Math.max(electronico - Math.max(totalC - efectivoRecibido, 0), 0);
+        const cambio = Math.max(efectivoRecibido - saldoPorCubrir, 0);
+        const pendiente = Math.max(totalC - electronico - efectivoRecibido, 0);
+
+        cambioBox.classList.toggle('falta', pendiente > 0 || excedenteElectronico > 0);
+        if (excedenteElectronico > 0) {
+          cambioEt.textContent = 'Excede el saldo';
+          cambioVal.textContent = money(excedenteElectronico);
+          bloqueado = true;
+        } else if (pendiente > 0) {
+          cambioEt.textContent = 'Saldo restante';
+          cambioVal.textContent = money(pendiente);
+        } else {
+          cambioEt.textContent = 'Cambio';
+          cambioVal.textContent = money(cambio);
+        }
+
+        if (registrar) {
+          registrar.textContent = pendiente > 0 ? 'Registrar pago parcial' : 'Registrar pago';
+          const destino = pendiente > 0 ? registrar.dataset.parcial : registrar.dataset.pagada;
+          const url = new URL(destino || registrar.getAttribute('href'), location.origin);
+          const folio = new URLSearchParams(location.search).get('folio');
+          if (folio) url.searchParams.set('folio', folio);
+          registrar.setAttribute('href', url.pathname + url.search);
+        }
+
+        bloqueado ||= electronico + efectivoRecibido <= 0;
+      } else if (efectivo) {
+        const recibido = num(efectivo);
+        const pendiente = Math.max(totalC - recibido, 0);
+        const cambio = Math.max(recibido - totalC, 0);
+        cambioBox.classList.toggle('falta', pendiente > 0);
+        cambioEt.textContent = pendiente > 0 ? 'Saldo restante' : 'Cambio';
+        cambioVal.textContent = money(pendiente || cambio);
+        bloqueado = pendiente > 0;
       }
+
       if (verif && !verif.checked) bloqueado = true;
       bloquear(registrar, bloqueado);
     }
 
-    if (ef) ef.addEventListener('input', () => { manual = false; actualizar(); });
-    if (resto) resto.addEventListener('input', () => { manual = true; actualizar(); });
-    [efectivo, verif].forEach(el => el && el.addEventListener(el === verif ? 'change' : 'input', actualizar));
+    ef?.addEventListener('input', () => { restoManual = false; actualizar(); });
+    resto?.addEventListener('input', () => { restoManual = true; actualizar(); });
+    efectivo?.addEventListener('input', actualizar);
+    verif?.addEventListener('change', actualizar);
+
+    metodoResto.forEach(input => input.addEventListener('change', () => {
+      if (etiquetaResto) etiquetaResto.textContent = input.value === 'tarjeta'
+        ? 'Por tarjeta'
+        : 'Por transferencia';
+    }));
+
     actualizar();
   }
 
