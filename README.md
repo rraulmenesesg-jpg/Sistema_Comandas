@@ -19,7 +19,7 @@
 | Noé Pineda Buen Día | 4 h | 2 h | 6 h | 631.5 | pagado | pendiente |
 | Sebastián Daza López | 4 h | 2 h | 6 h | 631.5 | pagado | recibido|
 | Erick Arcos Leonar | 3 h | 0 h | 3 h | 315.75 | pagado | pendiente |
-| **Total** | **11 h** | **4 h** | **15 h** | 1,578.75 | no saldado | pendientes |
+| **Total** | **11 h** | **4 h** | **15 h** | 1,578.75 | saldado | 2 pendientes |
 
 ---
 
