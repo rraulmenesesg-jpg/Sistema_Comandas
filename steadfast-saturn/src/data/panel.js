@@ -12,8 +12,8 @@ const folioActual = params.get("folio");
 const comandoActual = comandas.find(item => String(item.folio) === String(folioActual));
 const productosPorId = new Map(productos.map(producto => [producto.id, producto]));
 const rolAdmin = location.pathname.includes("/admin/") || location.pathname.startsWith("/admin-");
-const detailPath = rolAdmin ? "/admin-detalle" : "/detalle";
-const deliveryPath = rolAdmin ? "/admin-entrega" : "/entrega";
+const detailPath = rolAdmin ? "/admin/admin-detalle" : "/mesero/detalle";
+const deliveryPath = rolAdmin ? "/admin/admin-entrega" : "/mesero/entrega";
 
 function renderCatalogo() {
   const mount = $("[data-catalogo-mount]");
