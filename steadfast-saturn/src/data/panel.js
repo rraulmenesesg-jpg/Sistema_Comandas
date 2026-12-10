@@ -10,6 +10,7 @@ const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, char => ({
 const params = new URLSearchParams(location.search);
 const folioActual = params.get("folio");
 const comandoActual = comandas.find(item => String(item.folio) === String(folioActual));
+const productosPorId = new Map(productos.map(producto => [producto.id, producto]));
 const rolAdmin = location.pathname.includes("/admin/") || location.pathname.startsWith("/admin-");
 const detailPath = rolAdmin ? "/admin-detalle" : "/detalle";
 const deliveryPath = rolAdmin ? "/admin-entrega" : "/entrega";
@@ -90,10 +91,20 @@ function renderDetalle() {
 
   if (heading) heading.textContent = `Comanda #${String(comandoActual.folio).padStart(3, "0")}`;
   if (state) state.textContent = comandoActual.estado;
-  if (items) items.innerHTML = `
-    <li class="fila"><span>Tipo de comanda</span><strong>${escapeHTML(comandoActual.tipo)}</strong></li>
-    <li class="fila"><span>Estado</span><strong>${escapeHTML(comandoActual.estado)}</strong></li>
-    <li class="fila"><span>Detalle de productos</span><span class="suave">Pendiente de integrar con el registro de partidas</span></li>`;
+  if (items) {
+    const partidas = (comandoActual.items ?? []).map(partida => {
+      const producto = productosPorId.get(partida.productoId);
+      if (!producto) return "";
+      const subtotal = producto.precio * partida.cantidad;
+      return `<li class="fila">
+        <span><strong>${partida.cantidad}×</strong> ${escapeHTML(producto.nombre)}
+          ${partida.nota ? `<small class="copyright">${escapeHTML(partida.nota)}</small>` : ""}
+        </span>
+        <strong>${money(subtotal)}</strong>
+      </li>`;
+    }).join("");
+    items.innerHTML = partidas || '<li class="suave">Esta comanda no tiene partidas disponibles.</li>';
+  }
   if (total) total.textContent = money(comandoActual.total);
 
   $$('a[href$="-cancelar"], a[href="/cancelar"], a[href="/admin-cancelar"]').forEach(link => {
