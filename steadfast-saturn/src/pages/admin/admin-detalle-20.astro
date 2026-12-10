@@ -2,17 +2,20 @@
 import PanelLayout from "../../layouts/PanelLayout.astro";
 ---
 
-<PanelLayout title="Comanda #020 | Los Pepes" bodyClass="panel ">
-<header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero" aria-current="page">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
-<div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
-</header>
-<main class="contenido-panel">
-<a class="volver" href="/admin-mesero"><span aria-hidden="true" class="ico i-izquierda"></span> Comandas</a>
-<div class="detalle">
-<section class="tarjeta pila"><div class="fila"><h2>#020 · General</h2><span class="etiqueta  grande-et">En cola</span></div>
-<ul class="items"><li><b>3×</b><span>Bistec</span><span>$90.00</span></li></ul><div class="suma"><span>Total</span><strong>$90.00</strong></div></section>
-<section class="tarjeta acciones-col"><a class="boton grande" href="/admin-editar">Solicitar modificación</a><a class="boton peligro grande" href="/admin-cancelar-20">Cancelar comanda</a></section>
-</div>
-</main>
+<PanelLayout title="Detalle de comanda | Los Pepes" bodyClass="panel">
+  <header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav><div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
+  <main class="contenido-panel">
+    <a class="volver" href="/admin-mesero"><span aria-hidden="true" class="ico i-izquierda"></span> Comandas</a>
+    <div class="detalle" data-detalle-comanda="#020">
+      <section class="tarjeta pila">
+        <div class="fila"><h2 data-comanda-encabezado>Detalle de comanda</h2><span class="etiqueta grande-et" data-comanda-estado>Estado pendiente</span></div>
+        <ul class="items" data-comanda-items><li class="suave">Cargando detalle…</li></ul>
+        <div class="suma"><span>Total</span><strong data-comanda-total>$0.00</strong></div>
+      </section>
+      <section class="tarjeta acciones-col">
+        <a class="boton grande" href="/admin-editar">Solicitar modificación</a>
+        <a class="boton peligro grande" href="/admin-cancelar-020">Cancelar comanda</a>
+      </section>
+    </div>
+  </main>
 </PanelLayout>
