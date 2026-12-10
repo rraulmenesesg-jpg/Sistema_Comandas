@@ -128,51 +128,13 @@
     pintar();
   }
 
-  /* Cobro mixto bidireccional: primer campo editado calcula el segundo; ambos editados quedan independientes. */
-  const cobro = $('[data-cobro]');
-  if (cobro) {
-    const totalC = Math.max(0, Number(cobro.dataset.total) || 0);
-    const registrar = $('[data-registrar]');
-    const cambioBox = $('[data-cambio-box]');
-    const cambioEt = $('[data-cambio-et]');
-    const cambioVal = $('[data-cambio]');
-    const verif = $('[data-verifica]');
-    const num = el => Math.max(0, Number.parseFloat(el?.value) || 0);
-    const ef = $('#efectivo');
-    const electronico = $('#resto');
-    const metodoResto = $$('input[name="resto-por"]');
-    const etiquetaResto = $('label[for="resto"]');
-    let efectivoEditado = false;
-    let electronicoEditado = false;
-
-    function actualizar() {
-      if (electronico && efectivoEditado && !electronicoEditado) electronico.value = Math.max(totalC - num(ef), 0).toFixed(2);
-      if (ef && electronicoEditado && !efectivoEditado) ef.value = Math.max(totalC - num(electronico), 0).toFixed(2);
-      const recibido = num(ef) + num(electronico);
-      const cambio = Math.max(recibido - totalC, 0);
-      const pendiente = Math.max(totalC - recibido, 0);
-      const completo = pendiente <= 0;
-      cambioBox?.classList.toggle('falta', !completo);
-      if (cambioEt) cambioEt.textContent = completo ? 'Cambio' : 'Saldo pendiente';
-      if (cambioVal) cambioVal.textContent = money(completo ? cambio : pendiente);
-      if (registrar) {
-        registrar.textContent = completo ? 'Registrar pago' : 'Registrar pago parcial';
-        const destino = completo ? registrar.dataset.pagada : registrar.dataset.parcial;
-        const url = new URL(destino || registrar.getAttribute('href'), location.origin);
-        const folio = new URLSearchParams(location.search).get('folio');
-        if (folio) url.searchParams.set('folio', folio);
-        registrar.setAttribute('href', url.pathname + url.search);
-      }
-      bloquear(registrar, totalC <= 0 || recibido <= 0 || (verif && !verif.checked));
-    }
-    ef?.addEventListener('input', () => { efectivoEditado = true; actualizar(); });
-    electronico?.addEventListener('input', () => { electronicoEditado = true; actualizar(); });
-    verif?.addEventListener('change', actualizar);
-    metodoResto.forEach(input => input.addEventListener('change', () => {
-      if (etiquetaResto) etiquetaResto.textContent = input.value === 'tarjeta' ? 'Por tarjeta' : 'Por transferencia';
-    }));
-    actualizar();
+  // Los pagos se aíslan por flujo para evitar que el mixto altere los métodos normales.
+  if (location.pathname.endsWith("/mixto")) {
+    import("./cobro-mixto.js");
+  } else if (["cobro", "transferencia", "tarjeta"].includes(location.pathname.split("/").filter(Boolean).pop())) {
+    import("./cobro.js");
   }
+
   /* Semáforo visual: verde 0–5 min, amarillo >5–10 min, rojo >10 min. */
   const actualizarSemaforo = () => {
     $$('[data-created-at]').forEach(ticket => {
