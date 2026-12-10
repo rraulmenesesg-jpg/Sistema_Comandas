@@ -163,7 +163,7 @@
         if (folio) url.searchParams.set('folio', folio);
         registrar.setAttribute('href', url.pathname + url.search);
       }
-      bloquear(registrar, recibido <= 0 || (verif && !verif.checked));
+      bloquear(registrar, totalC <= 0 || recibido <= 0 || (verif && !verif.checked));
     }
     ef?.addEventListener('input', () => { efectivoEditado = true; actualizar(); });
     electronico?.addEventListener('input', () => { electronicoEditado = true; actualizar(); });
