@@ -11,12 +11,11 @@ interface Props {
 
 const { title, bodyClass = "panel" } = Astro.props;
 const path = Astro.url.pathname;
-const requiredRole =
-  path.startsWith("/admin/")
-    ? "administrador"
-    : path.startsWith("/taquero/")
-      ? "taquero"
-      : "mesero";
+const requiredRole = path.startsWith("/admin/")
+  ? "administrador"
+  : path.startsWith("/taquero/")
+    ? "taquero"
+    : "mesero";
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
 const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
 ---
@@ -27,11 +26,19 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#38253A" />
-    <meta name="description" content="Sistema operativo de comandas de Taquería Los Pepes." />
+    <meta
+      name="description"
+      content="Sistema operativo de comandas de Taquería Los Pepes."
+    />
     <link rel="icon" href="/isotipo_principal.ico" />
     <title>{title} | Taquería Los Pepes</title>
   </head>
-  <body class={bodyClass} data-required-role={requiredRole} data-supabase-url={supabaseUrl} data-supabase-key={supabaseKey}>
+  <body
+    class={bodyClass}
+    data-required-role={requiredRole}
+    data-supabase-url={supabaseUrl}
+    data-supabase-key={supabaseKey}
+  >
     <PanelHeader role={requiredRole} currentPath={path} />
     <slot />
     <script is:inline type="module">
@@ -41,23 +48,26 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
       const key = root.dataset.supabaseKey;
 
       if (!url || !key) {
-        document.body.innerHTML = '<main class="contenido-panel"><p class="aviso">Falta configurar la conexión con Supabase.</p></main>';
+        document.body.innerHTML =
+          '<main class="contenido-panel"><p class="aviso">Falta configurar la conexión con Supabase.</p></main>';
       } else {
         try {
-          const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
+          const { createClient } =
+            await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
           const supabase = createClient(url, key);
           const { data, error } = await supabase.auth.getSession();
           if (error || !data.session) {
             login();
           } else {
-            const { data: role, error: roleError } = await supabase.rpc("get_my_role");
+            const { data: role, error: roleError } =
+              await supabase.rpc("get_my_role");
             if (roleError || role !== root.dataset.requiredRole) {
               await supabase.auth.signOut();
               login();
             }
           }
 
-          document.querySelectorAll('a.salir').forEach((link) => {
+          document.querySelectorAll("a.salir").forEach((link) => {
             link.addEventListener("click", async (event) => {
               event.preventDefault();
               await supabase.auth.signOut();
@@ -65,7 +75,8 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
             });
           });
         } catch {
-          document.body.innerHTML = '<main class="contenido-panel"><p class="aviso">No se pudo verificar la sesión. Recarga la página.</p></main>';
+          document.body.innerHTML =
+            '<main class="contenido-panel"><p class="aviso">No se pudo verificar la sesión. Recarga la página.</p></main>';
         }
       }
     </script>

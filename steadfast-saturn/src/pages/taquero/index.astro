@@ -3,17 +3,46 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 import OrderTicket from "../../dashboard/OrderTicket.astro";
 
 const orders = [
-  { folio: "#018", priority: true, items: [{ quantity: 2, name: "Pastor", note: "Sin cebolla" }, { quantity: 1, name: "Gringa" }, { quantity: 1, name: "Quesadilla" }] },
-  { folio: "#019", items: [{ quantity: 2, name: "Gringa", note: "Sin cilantro" }] },
+  {
+    folio: "#018",
+    priority: true,
+    items: [
+      { quantity: 2, name: "Pastor", note: "Sin cebolla" },
+      { quantity: 1, name: "Gringa" },
+      { quantity: 1, name: "Quesadilla" },
+    ],
+  },
+  {
+    folio: "#019",
+    items: [{ quantity: 2, name: "Gringa", note: "Sin cilantro" }],
+  },
   { folio: "#020", items: [{ quantity: 3, name: "Bistec" }] },
-  { folio: "#021", hidden: true, items: [{ quantity: 4, name: "Pastor" }, { quantity: 2, name: "Suadero" }] },
-  { folio: "#022", hidden: true, items: [{ quantity: 1, name: "Quesadilla" }, { quantity: 2, name: "Bistec", note: "Bien cocido" }] },
+  {
+    folio: "#021",
+    hidden: true,
+    items: [
+      { quantity: 4, name: "Pastor" },
+      { quantity: 2, name: "Suadero" },
+    ],
+  },
+  {
+    folio: "#022",
+    hidden: true,
+    items: [
+      { quantity: 1, name: "Quesadilla" },
+      { quantity: 2, name: "Bistec", note: "Bien cocido" },
+    ],
+  },
 ];
 ---
 
 <PanelLayout title="Plancha | Los Pepes" bodyClass="panel">
   <main class="plancha" aria-label="Comandas por preparar">
-    {orders.map((order) => <OrderTicket {...order} />)}
-    <div class="vacia" hidden>Sin comandas por preparar</div>
+    {orders.map((order) => (
+      <OrderTicket {...order} />
+    ))}
+    <div class="vacia" hidden>
+      Sin comandas por preparar
+    </div>
   </main>
 </PanelLayout>
