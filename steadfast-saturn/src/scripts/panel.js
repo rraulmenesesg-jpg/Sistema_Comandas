@@ -129,7 +129,7 @@
   }
 
   // Los pagos se aíslan por flujo para evitar que el mixto altere los métodos normales.
-  if (location.pathname.endsWith("/mixto")) {
+  if (location.pathname.split("/").filter(Boolean).pop() === "mixto") {
     import("./cobro-mixto.js");
   } else if (["cobro", "transferencia", "tarjeta"].includes(location.pathname.split("/").filter(Boolean).pop())) {
     import("./cobro.js");
