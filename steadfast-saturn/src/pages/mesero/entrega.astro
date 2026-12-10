@@ -4,16 +4,16 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Entrega | Los Pepes" bodyClass="panel">
   <header class="topbar">
-    <nav aria-label="Menú" class="tabs"><a href="/mesero">Comandas</a><a href="/nueva">Nueva</a><a href="/listas" aria-current="page">Por cobrar</a></nav>
+    <nav aria-label="Menú" class="tabs"><a href="/mesero">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas" aria-current="page">Por cobrar</a></nav>
     <div class="topbar-der"><span class="jornada" data-jornada>Jornada activa</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
   </header>
   <main class="contenido-panel">
-    <a class="volver" href="/listas"><span aria-hidden="true" class="ico i-izquierda"></span> Por cobrar</a>
+    <a class="volver" href="/mesero/listas"><span aria-hidden="true" class="ico i-izquierda"></span> Por cobrar</a>
     <section class="tarjeta pila centrado" data-entrega-mount>
       <h2>Entrega de comanda</h2>
       <div class="suma"><span>Por cobrar</span><strong data-total-entrega>$0.00</strong></div>
-      <a class="boton grande" href="/cobro">Cobrar</a>
-      <a class="boton peligro" href="/cancelar">Cancelar antes de pagar</a>
+      <a class="boton grande" href="/mesero/cobro">Cobrar</a>
+      <a class="boton peligro" href="/mesero/cancelar">Cancelar antes de pagar</a>
     </section>
   </main>
 </PanelLayout>

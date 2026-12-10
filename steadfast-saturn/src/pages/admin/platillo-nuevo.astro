@@ -4,16 +4,16 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Nuevo platillo | Los Pepes" bodyClass="panel ">
 <header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo" aria-current="page">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin/comandas">Comandas</a><a href="/admin/nueva">Nueva</a><a href="/admin/listas">Por cobrar</a><a href="/admin/plancha">Plancha</a><a href="/admin/catalogo" aria-current="page">Catálogo</a><a href="/admin/historial-admin">Historial</a></nav>
 <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
-<a class="volver" href="/catalogo"><span aria-hidden="true" class="ico i-izquierda"></span> Catálogo</a>
+<a class="volver" href="/admin/catalogo"><span aria-hidden="true" class="ico i-izquierda"></span> Catálogo</a>
 <section class="tarjeta pila centrado"><h2>Nuevo platillo</h2>
 <div class="campo"><label for="nombre">Nombre</label><input id="nombre" value="" placeholder="Nombre del platillo"/></div>
 <div class="campo"><label for="cat">Categoría</label><select id="cat"><option>Tacos</option><option>Especialidades</option><option>Bebidas</option></select></div>
 <div class="campo"><label for="precio">Precio (MXN)</label><input id="precio" min="0" type="number" value="" placeholder="0.00"/></div>
 <label class="opcion"><input checked="" type="checkbox"/> Activo</label>
-<a class="boton grande" href="/catalogo">Guardar</a></section>
+<a class="boton grande" href="/admin/catalogo">Guardar</a></section>
 </main>
 </PanelLayout>

@@ -11,9 +11,9 @@ interface Props {
 
 const { title, bodyClass = "panel" } = Astro.props;
 const path = Astro.url.pathname;
-const requiredRole = path.startsWith("/admin/")
+const requiredRole = path === "/admin" || path.startsWith("/admin/")
   ? "administrador"
-  : path.startsWith("/taquero/")
+  : path === "/taquero" || path.startsWith("/taquero/")
     ? "taquero"
     : "mesero";
 const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";

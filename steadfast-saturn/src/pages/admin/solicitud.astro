@@ -4,7 +4,7 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Solicitud | Los Pepes" bodyClass="panel ">
 <header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero" aria-current="page">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin/comandas" aria-current="page">Comandas</a><a href="/admin/nueva">Nueva</a><a href="/admin/listas">Por cobrar</a><a href="/admin/plancha">Plancha</a><a href="/admin/catalogo">Catálogo</a><a href="/admin/historial-admin">Historial</a></nav>
 <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
@@ -12,6 +12,6 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 <h2>Conserva el folio #020</h2><p class="suave">Se aceptó el ajuste de cantidad y los cambios en productos sin mover el folio.</p></section>
 <section class="tarjeta pila"><span class="etiqueta roja grande-et" style="justify-self:start">Rechazada</span>
 <h2>La comanda ya avanzó</h2><p class="suave">Está en posición 1 o 2: ya no se pueden agregar, quitar o editar productos.</p></section></div>
-<a class="boton grande centrado" href="/admin-mesero">Volver a comandas</a>
+<a class="boton grande centrado" href="/admin/comandas">Volver a comandas</a>
 </main>
 </PanelLayout>

@@ -3,9 +3,9 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 ---
 
 <PanelLayout title="Modificar comanda | Los Pepes" bodyClass="panel ">
-<header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/nueva">Nueva</a><a href="/listas">Por cobrar</a></nav><div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
+<header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas">Por cobrar</a></nav><div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
 <main class="contenido-panel">
-<a class="volver" href="/detalle-20"><span aria-hidden="true" class="ico i-izquierda"></span> Comanda #020</a>
+<a class="volver" href="/mesero/detalle?folio=20"><span aria-hidden="true" class="ico i-izquierda"></span> Comanda #020</a>
 <section class="tarjeta pila centrado"><h2>Modificar #020</h2>
 <p class="suave">Ahora puedes ajustar cantidades, agregar nuevos tacos o quitar productos de la comanda antes de que avance en la fila.</p>
 <div class="edicion-grid">
@@ -20,6 +20,6 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
   </section>
   <div class="campo"><label for="mot">Detalle del cambio</label><textarea id="mot" rows="3" placeholder="Ej. quitar 1 bistec y agregar 2 suadero"></textarea></div>
 </div>
-<a class="boton grande" href="/solicitud">Enviar solicitud</a></section>
+<a class="boton grande" href="/mesero/solicitud">Enviar solicitud</a></section>
 </main>
 </PanelLayout>

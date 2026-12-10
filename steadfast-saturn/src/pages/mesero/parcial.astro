@@ -4,16 +4,16 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Pago parcial | Los Pepes" bodyClass="panel ">
 <header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/mesero">Comandas</a><a href="/nueva">Nueva</a><a href="/listas" aria-current="page">Por cobrar</a></nav>
+<nav aria-label="Menú" class="tabs"><a href="/mesero">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas" aria-current="page">Por cobrar</a></nav>
 <div class="topbar-der"><span class="jornada">Jornada 024 · 8 dic</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
-<a class="volver" href="/mixto"><span aria-hidden="true" class="ico i-izquierda"></span> Mixto</a>
+<a class="volver" href="/mesero/mixto"><span aria-hidden="true" class="ico i-izquierda"></span> Mixto</a>
 <section class="tarjeta pila centrado"><span class="etiqueta amarilla grande-et" style="justify-self:start">Pago parcial</span>
 <div class="fila-dato"><span>Total</span><strong>$150.00</strong></div>
 <div class="fila-dato"><span>Efectivo aplicado</span><strong>$100.00</strong></div>
 <div class="fila-dato"><strong>Saldo restante</strong><strong>$50.00</strong></div>
-<a class="boton grande" href="/cobro">Cobrar el resto</a>
+<a class="boton grande" href="/mesero/cobro">Cobrar el resto</a>
 <a class="boton linea grande" href="/mesero">Volver a comandas</a></section>
 </main>
 </PanelLayout>

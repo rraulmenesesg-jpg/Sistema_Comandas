@@ -4,16 +4,16 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Pago parcial | Los Pepes" bodyClass="panel ">
 <header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas" aria-current="page">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin/comandas">Comandas</a><a href="/admin/nueva">Nueva</a><a href="/admin/listas" aria-current="page">Por cobrar</a><a href="/admin/plancha">Plancha</a><a href="/admin/catalogo">Catálogo</a><a href="/admin/historial-admin">Historial</a></nav>
 <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
-<a class="volver" href="/admin-mixto"><span aria-hidden="true" class="ico i-izquierda"></span> Mixto</a>
+<a class="volver" href="/admin/mixto"><span aria-hidden="true" class="ico i-izquierda"></span> Mixto</a>
 <section class="tarjeta pila centrado"><span class="etiqueta amarilla grande-et" style="justify-self:start">Pago parcial</span>
 <div class="fila-dato"><span>Total</span><strong>$150.00</strong></div>
 <div class="fila-dato"><span>Efectivo aplicado</span><strong>$100.00</strong></div>
 <div class="fila-dato"><strong>Saldo restante</strong><strong>$50.00</strong></div>
-<a class="boton grande" href="/admin-cobro">Cobrar el resto</a>
-<a class="boton linea grande" href="/admin-mesero">Volver a comandas</a></section>
+<a class="boton grande" href="/admin/cobro">Cobrar el resto</a>
+<a class="boton linea grande" href="/admin/comandas">Volver a comandas</a></section>
 </main>
 </PanelLayout>
