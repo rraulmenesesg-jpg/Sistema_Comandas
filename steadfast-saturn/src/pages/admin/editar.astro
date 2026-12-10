@@ -3,7 +3,7 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 ---
 
 <PanelLayout title="Modificar comanda | Los Pepes" bodyClass="panel ">
-<header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero" aria-current="page">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav><div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
+<header class="topbar"><nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin/comandas" aria-current="page">Comandas</a><a href="/admin/nueva">Nueva</a><a href="/admin/listas">Por cobrar</a><a href="/admin/plancha">Plancha</a><a href="/admin/catalogo">Catálogo</a><a href="/admin/historial-admin">Historial</a></nav><div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div></header>
 <main class="contenido-panel">
 <a class="volver" href="/admin/detalle?folio=20"><span aria-hidden="true" class="ico i-izquierda"></span> Comanda #020</a>
 <section class="tarjeta pila centrado"><h2>Modificar #020</h2>
@@ -20,6 +20,6 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
   </section>
   <div class="campo"><label for="mot">Detalle del cambio</label><textarea id="mot" rows="3" placeholder="Ej. quitar 1 bistec y agregar 2 suadero"></textarea></div>
 </div>
-<a class="boton grande" href="/admin-solicitud">Enviar solicitud</a></section>
+<a class="boton grande" href="/admin/solicitud">Enviar solicitud</a></section>
 </main>
 </PanelLayout>

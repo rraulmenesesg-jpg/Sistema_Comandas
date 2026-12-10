@@ -4,20 +4,20 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 
 <PanelLayout title="Cobro · Mixto | Los Pepes" bodyClass="panel ">
 <header class="topbar">
-<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin-mesero">Comandas</a><a href="/admin-nueva">Nueva</a><a href="/admin-listas" aria-current="page">Por cobrar</a><a href="/admin-taquero">Plancha</a><a href="/catalogo">Catálogo</a><a href="/historial-admin">Historial</a></nav>
+<nav aria-label="Menú" class="tabs"><a href="/admin">Cierre</a><a href="/admin/comandas">Comandas</a><a href="/admin/nueva">Nueva</a><a href="/admin/listas" aria-current="page">Por cobrar</a><a href="/admin/plancha">Plancha</a><a href="/admin/catalogo">Catálogo</a><a href="/admin/historial-admin">Historial</a></nav>
 <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
-<a class="volver" href="/admin-entrega"><span aria-hidden="true" class="ico i-izquierda"></span> Entrega</a>
+<a class="volver" href="/admin/entrega"><span aria-hidden="true" class="ico i-izquierda"></span> Entrega</a>
 <div class="cobro" data-cobro="" data-total="150">
 <section class="tarjeta pila">
-<nav aria-label="Método de pago" class="metodos"><a href="/admin-cobro">Efectivo</a><a href="/admin-transferencia">Transferencia</a><a href="/admin-tarjeta">Tarjeta</a><a href="/admin-mixto" aria-current=page>Mixto</a></nav>
+<nav aria-label="Método de pago" class="metodos"><a href="/admin/cobro">Efectivo</a><a href="/admin/transferencia">Transferencia</a><a href="/admin/tarjeta">Tarjeta</a><a href="/admin/mixto" aria-current=page>Mixto</a></nav>
 <div class="dos-campos"><div class="campo"><label for="efectivo">En efectivo</label><input id="efectivo" min="0" type="number" value="100"/></div><div class="campo"><label for="resto">Por transferencia o tarjeta</label><input id="resto" min="0" type="number" value="50"/></div></div><div class="resto-por">El resto por:</div><div class="chips" role="group" aria-label="Resto por"><label><input checked="" name="resto-por" type="radio"/><span>Transferencia</span></label><label><input name="resto-por" type="radio"/><span>Tarjeta</span></label></div><label class="opcion"><input data-verifica="" type="checkbox"/> Verifiqué manualmente el pago</label>
 </section>
 <aside class="cobro-der">
 <div class="total"><small>#017 · Total a cobrar</small><p class="cifra">$150.00</p></div>
 <div class="cambio" data-cambio-box=""><small data-cambio-et="">Cambio</small><p class="cifra" data-cambio="">$0.00</p></div>
-<a class="boton grande" data-registrar="" href="/admin-pagada" data-pagada="/admin/pagada" data-parcial="/admin/parcial">Registrar pago</a>
+<a class="boton grande" data-registrar="" href="/admin/pagada" data-pagada="/admin/pagada" data-parcial="/admin/parcial">Registrar pago</a>
 </aside>
 </div>
 </main>
