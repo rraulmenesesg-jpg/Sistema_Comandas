@@ -75,7 +75,7 @@ async function renderCatalogo() {
       const categoryProducts = catalogProducts.filter(product => product.categoria === category.nombre);
       if (!categoryProducts.length) return "";
       const categoryName = escapeHTML(category.nombre);
-      const slug = category.nombre.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+      const slug = category.nombre.toLowerCase().replace(/[^a-z0-9-]+/g, "-");
 
       return `
         <section class="familia familia-${slug}" aria-label="${categoryName}">
