@@ -1,6 +1,20 @@
 import { productos } from "./catalogo.js";
 import { comandas } from "./comandas.js";
+import { supabase } from "../lib/supabase.js";
 
+window.addEventListener("load", async () => {
+  const { data: sessionData, error: sessionError } =
+    await supabase.auth.getSession();
+
+  console.log("[SUPABASE] Sesión:", sessionData);
+  console.log("[SUPABASE] Error:", sessionError);
+
+  const { data: role, error: roleError } =
+    await supabase.rpc("get_my_role");
+
+  console.log("[SUPABASE] Rol:", role);
+  console.log("[SUPABASE] Error rol:", roleError);
+}); 
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const money = value => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(Number(value) || 0);
