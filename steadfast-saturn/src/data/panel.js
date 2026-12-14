@@ -15,38 +15,103 @@ const rolAdmin = location.pathname.includes("/admin/") || location.pathname.star
 const detailPath = rolAdmin ? "/admin/detalle" : "/mesero/detalle";
 const deliveryPath = rolAdmin ? "/admin/entrega" : "/mesero/entrega";
 
-function renderCatalogo() {
+async function renderCatalogo() {
   const mount = $("[data-catalogo-mount]");
   if (!mount) return;
 
-  const categorias = [...new Set(productos.filter(p => p.activo).map(p => p.categoria))];
-  mount.innerHTML = categorias.map(categoria => `
-    <section class="familia familia-${categoria.toLowerCase()}" aria-label="${escapeHTML(categoria)}">
-      <h3>${escapeHTML(categoria)}</h3>
-      <div class="productos">
-        ${productos.filter(p => p.activo && p.categoria === categoria).map(producto => `
-          <article class="prod producto" data-id="${escapeHTML(producto.id)}" data-cat="${escapeHTML(producto.categoria)}" data-nombre="${escapeHTML(producto.nombre)}" data-precio="${producto.precio}" data-qty="0">
-            <div class="carta-platillo">
-              <h3>${escapeHTML(producto.nombre)}</h3>
-              <span class="precio">${money(producto.precio)}</span>
-            </div>
-            <div class="cantidad">
-              <button class="boton menos" type="button" data-menos="${escapeHTML(producto.id)}" aria-label="Quitar ${escapeHTML(producto.nombre)}" disabled>−</button>
-              <strong class="cant" aria-live="polite">0</strong>
-              <button class="boton mas" type="button" data-mas="${escapeHTML(producto.id)}" aria-label="Agregar ${escapeHTML(producto.nombre)}">+</button>
-            </div>
-          </article>`).join("")}
-      </div>
-    </section>`).join("");
+  const filtersMount = $("[data-categorias-mount]");
+  const summary = $("[data-resumen-filtro]");
 
-  $$("[data-cat-num]").forEach((badge, index) => {
-    const filter = badge.closest("[data-filtro-prod]")?.dataset.filtroProd;
-    badge.textContent = filter === "todos"
-      ? productos.filter(p => p.activo).length
-      : productos.filter(p => p.activo && p.categoria === filter).length;
-  });
+  try {
+    const { getSupabaseClient } = await import("../lib/supabase.js");
+    const supabase = await getSupabaseClient();
+
+    // Dos consultas acotadas evitan cargar filas innecesarias o ejecutar N+1.
+    const [categoriesResult, productsResult] = await Promise.all([
+      supabase.from("categorias")
+        .select("id,nombre")
+        .eq("activa", true)
+        .order("nombre"),
+      supabase.from("platillos")
+        .select("id,categoria_id,nombre,precio")
+        .eq("activo", true)
+        .order("nombre"),
+    ]);
+
+    if (categoriesResult.error) throw categoriesResult.error;
+    if (productsResult.error) throw productsResult.error;
+
+    const categories = categoriesResult.data ?? [];
+    const categoryById = new Map(categories.map(category => [category.id, category]));
+    const catalogProducts = (productsResult.data ?? [])
+      .filter(product => categoryById.has(product.categoria_id))
+      .map(product => ({
+        id: String(product.id),
+        nombre: product.nombre,
+        categoria: categoryById.get(product.categoria_id).nombre,
+        precio: Number(product.precio),
+        activo: true,
+      }))
+      .filter(product => Number.isFinite(product.precio) && product.precio >= 0);
+
+    if (!categories.length || !catalogProducts.length) {
+      mount.innerHTML = '<p class="suave" role="status">No hay productos activos disponibles en el catálogo.</p>';
+      if (filtersMount) filtersMount.innerHTML = "";
+      if (summary) summary.textContent = "Catálogo sin productos activos.";
+      return;
+    }
+
+    if (filtersMount) {
+      filtersMount.innerHTML = [
+        '<button class="chip-cat activa" data-filtro-prod="todos" type="button" aria-pressed="true">Todos <span class="cat-num" data-cat-num></span></button>',
+        ...categories.map(category => {
+          const name = escapeHTML(category.nombre);
+          return `<button class="chip-cat" data-filtro-prod="${name}" type="button" aria-pressed="false">${name} <span class="cat-num" data-cat-num></span></button>`;
+        }),
+      ].join("");
+    }
+
+    mount.innerHTML = categories.map(category => {
+      const categoryProducts = catalogProducts.filter(product => product.categoria === category.nombre);
+      if (!categoryProducts.length) return "";
+      const categoryName = escapeHTML(category.nombre);
+      const slug = category.nombre.normalize("NFD").replace(/[\\u0300-\\u036f]/g, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+
+      return `
+        <section class="familia familia-${slug}" aria-label="${categoryName}">
+          <h3>${categoryName}</h3>
+          <div class="productos">
+            ${categoryProducts.map(product => `
+              <article class="prod producto" data-id="${escapeHTML(product.id)}" data-cat="${categoryName}" data-nombre="${escapeHTML(product.nombre)}" data-precio="${product.precio}" data-qty="0">
+                <div class="carta-platillo">
+                  <h3>${escapeHTML(product.nombre)}</h3>
+                  <span class="precio">${money(product.precio)}</span>
+                </div>
+                <div class="cantidad">
+                  <button class="boton menos" type="button" data-menos="${escapeHTML(product.id)}" aria-label="Quitar ${escapeHTML(product.nombre)}" disabled>−</button>
+                  <strong class="cant" aria-live="polite">0</strong>
+                  <button class="boton mas" type="button" data-mas="${escapeHTML(product.id)}" aria-label="Agregar ${escapeHTML(product.nombre)}">+</button>
+                </div>
+              </article>`).join("")}
+          </div>
+        </section>`;
+    }).join("");
+
+    $("[data-cat-num]").forEach(badge => {
+      const filter = badge.closest("[data-filtro-prod]")?.dataset.filtroProd;
+      badge.textContent = filter === "todos"
+        ? catalogProducts.length
+        : catalogProducts.filter(product => product.categoria === filter).length;
+    });
+
+    if (summary) summary.textContent = `Todos los productos · ${catalogProducts.length} opciones`;
+  } catch (error) {
+    console.error("No fue posible cargar el catálogo de Supabase:", error);
+    mount.innerHTML = '<p class="aviso" role="alert">No se pudo cargar el catálogo. Verifica tu conexión y los permisos del usuario.</p>';
+    if (filtersMount) filtersMount.innerHTML = "";
+    if (summary) summary.textContent = "Error al cargar el catálogo.";
+  }
 }
-
 function renderComandas() {
   const mount = $("[data-comandas-mount]");
   if (mount) {
@@ -172,7 +237,7 @@ function prepararCobro() {
   }
 }
 
-renderCatalogo();
+await renderCatalogo();
 renderComandas();
 renderDetalle();
 renderCancelar();
