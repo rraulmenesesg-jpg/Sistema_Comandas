@@ -182,3 +182,82 @@ La estructura es una guía inicial; no obliga a introducir capas o abstracciones
 * No se añade framework frontend adicional por defecto.
 * No se implementa servidor local en el MVP.
 * Supabase Realtime queda sujeto a spike técnico antes del Sprint 3.
+
+---
+
+## 14. Diagnóstico de implementación — auditoría de rama
+
+**Versión documental: 1.1 | Rama revisada: `devops-inplementacion-mokops`**
+
+### 14.1 Alcance de la revisión
+
+Se revisaron archivos de frontend, scripts de datos, layouts, migraciones SQL y configuración del proyecto. Esta auditoría fue de lectura: no se ejecutó el build, pruebas automatizadas ni pruebas contra la instancia viva de Supabase. Por tanto, los hallazgos describen el código revisado y requieren validación de entorno antes de desplegar cambios.
+
+### 14.2 Estado por módulo
+
+| Módulo | Hallazgo | Pendiente / impacto |
+| :--- | :--- | :--- |
+| Login y roles | `login.js` usa Supabase Auth y consulta `get_my_role()`; `PanelLayout.astro` valida sesión/rol en cliente. | Mantener el flujo. La autorización real debe estar en RLS/RPC; la protección visual no sustituye permisos de datos. |
+| Cliente Supabase | La ubicación acordada es `steadfast-saturn/src/scripts/supabase.js`. | Mantener imports/export consistentes; no mover el cliente a `src/lib` ni `src/data`. |
+| Catálogo | `src/data/panel.js` consulta categorías y platillos; `catalogo.js` conserva mocks. | Identificar consumidores residuales antes de eliminar mocks. |
+| Comandas | Carrito en frontend; no se confirmó persistencia completa de cabecera, artículos y modificadores. Listados/detalles revisados utilizan mocks. | Crear operación atómica, folio servidor, idempotencia y consultas reales. |
+| Pagos | La tabla `pagos` existe. En los archivos revisados no se confirmó escritura persistida desde pantallas individuales ni mixtas. | Priorizar métodos individuales. Preservar el comportamiento mixto reportado por el usuario y verificar su persistencia por separado. |
+| Jornadas | Se observó uso de `localStorage`, sin conexión efectiva confirmada a `jornadas`. | Persistir jornada y asociar operaciones. |
+| KDS | `taquero/index.astro` contiene órdenes estáticas en la versión revisada. | Conectar cola real, FIFO y despacho persistido. |
+| Dashboard | La vista administrativa revisada es principalmente visual/estática. | Calcular indicadores desde datos reales y conciliados. |
+| Realtime | No se confirmó sincronización completa entre dispositivos. | Implementar suscripciones, deduplicación y recuperación tras reconexión. |
+
+### 14.3 Diagnóstico específico de pagos
+
+Hay dos dimensiones que deben mantenerse separadas:
+
+* **Comportamiento de interfaz:** el usuario reporta que el flujo mixto funciona con normalidad y que los métodos individuales son los que fallan. El mixto debe preservarse y servir como referencia de análisis.
+* **Persistencia:** la revisión de archivos no confirmó escrituras reales en la tabla `pagos`. Por tanto, no se debe afirmar que el mixto ya persiste correctamente en Supabase.
+
+Plan de corrección:
+
+1. Documentar el comportamiento actual de `cobro-mixto.js` y `mixto.astro`.
+2. No rediseñar el flujo mixto ni sustituir su UX.
+3. Corregir primero efectivo, transferencia y tarjeta.
+4. Registrar pagos y actualizar estado mediante RPC/función transaccional autorizada.
+5. Validar pago parcial, liquidación, saldo cero, importe excedido, doble envío y reintento.
+6. Ejecutar regresión del mixto antes y después de cualquier cambio de persistencia.
+
+La migración revisada no concede al cliente una actualización directa irrestricta de `estado_pago`; no se debe relajar RLS como atajo para corregir el cobro.
+
+### 14.4 Riesgos y decisiones técnicas
+
+| Riesgo | Prioridad | Acción |
+| :--- | :--- | :--- |
+| Comandas en memoria o mocks | Crítica | Persistencia atómica y consultas reales. |
+| Pago visual sin movimiento persistido | Crítica | Operación transaccional, idempotencia y conciliación. |
+| Actualización de estado de pago desde cliente | Alta | RPC autorizada; mantener RLS. |
+| Jornada en `localStorage` | Alta | Supabase como fuente de verdad. |
+| KDS con órdenes estáticas | Alta | Cola real y despacho persistido. |
+| Realtime no validado E2E | Media/Alta | Pruebas multi-dispositivo y reconexión. |
+| `steadfast-saturn` como gitlink/submódulo | Media | Confirmar estrategia de checkout, build y despliegue; no asumir que es un defecto. |
+| Diferencia de versión en metadatos de package/lock | Baja/Media | Validar sincronía y ejecutar instalación/build. |
+
+### 14.5 Plan de remediación por sprint
+
+| Sprint | Alcance | Definition of Done |
+| :--- | :--- | :--- |
+| A — Comandas | Persistencia y consulta real. | Cabecera/artículos/modificadores atómicos; folio servidor; idempotencia; listado/detalle reales; pruebas de duplicidad y fallo. |
+| B — Pagos | Métodos individuales y preservación del mixto. | Efectivo/transferencia/tarjeta persistidos; parcial/completo correctos; sin sobrepago ni duplicidad; regresión mixta aprobada. |
+| C — Jornadas | Apertura/cierre persistidos. | Estado en BD, bloqueo al cerrar y conciliación por jornada. |
+| D — KDS | Cola real de cocina. | FIFO desde BD, transiciones y despacho persistidos, tiempos trazables. |
+| E — Realtime/dashboard | Sincronización y métricas. | Dos o más dispositivos sincronizados; reconexión sin duplicados; dashboard conciliado. |
+
+### 14.6 Reglas de implementación
+
+* Trabajar sobre la rama de desarrollo indicada y revisar su estado antes de cada cambio.
+* Conservar el cliente Supabase en `steadfast-saturn/src/scripts/supabase.js`.
+* No solicitar ni exponer `service_role`, Secret Key ni contraseña PostgreSQL. En frontend utilizar únicamente URL y publishable key públicas.
+* Mantener RLS como barrera efectiva de datos.
+* Evitar cambios amplios: cada sprint debe producir un diff pequeño y revisable.
+* No alterar el flujo mixto salvo el cambio mínimo de persistencia aprobado y cubierto por regresiones.
+* Distinguir borrador local, operación pendiente de sincronización y estado confirmado por base de datos.
+
+### 14.7 Limitaciones
+
+No se ejecutó `npm install`, `npm run build`, pruebas automatizadas ni pruebas manuales en staging. Tampoco se consultaron datos vivos, políticas desplegadas o eventos Realtime de producción. Los hallazgos deben contrastarse con el entorno real antes de aplicar migraciones o cambios operativos.
