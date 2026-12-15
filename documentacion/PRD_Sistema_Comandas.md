@@ -178,3 +178,80 @@ El dashboard debe distinguir siempre ventas, pagos recibidos, saldo pendiente y 
 
 ## 9. Control de alcance y autorización
 Este documento actualiza el PRD funcional para el Sprint 0. Cualquier función nueva, cambio de reglas o ampliación posterior debe revisarse y autorizarse antes de incorporarse al desarrollo. La documentación no autoriza por sí sola cambios sobre el repositorio o la infraestructura.
+
+---
+
+## 10. Actualización técnica posterior a auditoría
+
+**Versión documental: 3.1 | Estado: requisitos complementarios para implementación**
+
+Esta sección complementa el PRD v3.0 sin reemplazar sus reglas de negocio. La auditoría de archivos de la rama `devops-inplementacion-mokops` detectó que algunas pantallas y flujos visuales todavía no tienen persistencia real conectada a Supabase. Los puntos siguientes son requisitos de cierre, no una declaración de que ya estén implementados.
+
+### 10.1 Brecha funcional identificada
+
+| Área | Estado observado en la auditoría | Requisito de cierre |
+| :--- | :--- | :--- |
+| Autenticación y roles | Login conectado a Supabase Auth y consulta de rol mediante RPC. La protección de rutas revisada es del lado del cliente. | Mantener el login y reforzar cada operación con autorización efectiva en RLS/RPC. |
+| Catálogo | Existe consulta real de categorías y platillos; también se encontraron arreglos mock residuales. | Confirmar consumidores antes de retirar mocks y mantener una única fuente de datos. |
+| Comandas | Carrito en frontend; no se confirmó persistencia completa de cabecera, artículos y modificadores. Listados/detalles revisados usan mocks. | Persistir la comanda completa de forma atómica y consultar datos reales. |
+| Pagos | Existe la tabla `pagos`; no se confirmó escritura persistida desde las pantallas de cobro revisadas. | Integrar registro transaccional de pagos individuales y validar la persistencia del mixto sin rediseñarlo. |
+| Jornadas | Se observó estado gestionado con `localStorage`. | Supabase debe ser la fuente de verdad de apertura, cierre y relación con operaciones. |
+| KDS | La vista de taquero revisada contiene órdenes estáticas. | Consultar comandas activas reales, ordenar FIFO y persistir transiciones. |
+| Dashboard | La vista administrativa revisada es principalmente visual/estática. | Calcular indicadores a partir de comandas, artículos, pagos y jornadas persistidos. |
+| Realtime | No se confirmó sincronización funcional de extremo a extremo. | Implementar suscripciones, deduplicación y resincronización tras reconexión. |
+
+### 10.2 Requisitos de persistencia de comandas
+
+* **RN-C14:** La creación debe guardar cabecera, artículos y modificadores en una sola transacción lógica. Si una parte falla, no debe quedar una comanda incompleta.
+* **RN-C15:** Folio y timestamp de recepción deben asignarse desde la base de datos/servidor; el reloj del dispositivo no determina FIFO.
+* **RN-C16:** Cada intento de envío debe conservar un UUID idempotente. Un reintento no debe crear una segunda comanda.
+* **RN-C17:** La interfaz solo confirma el envío cuando la persistencia fue confirmada. Una comanda offline debe mostrarse como pendiente de sincronización, sin folio definitivo ni entrada confirmada al KDS.
+* **RN-C18:** Listados e historial deben consultar datos persistidos y no combinar silenciosamente mocks con registros reales.
+
+### 10.3 Requisitos de pagos
+
+El usuario reportó que el flujo mixto funciona con normalidad en la interfaz y que los métodos individuales son los que presentan fallas. Por ello:
+
+* **RN-P08:** El flujo mixto actual se conserva como referencia funcional. No se rediseña ni sustituye sin aprobación expresa.
+* **RN-P09:** Se prioriza corregir efectivo, transferencia y tarjeta, verificando que cada método registre su movimiento en `pagos`.
+* **RN-P10:** El backend valida saldo pendiente, importe, jornada y permisos antes de aplicar un pago.
+* **RN-P11:** Registro del pago y actualización de `estado_pago` deben ocurrir atómicamente mediante una operación autorizada (RPC/función transaccional).
+* **RN-P12:** El sistema debe impedir sobrepago y duplicidad por doble toque, recarga o reintento.
+* **RN-P13:** Una comanda solo queda pagada cuando la suma de movimientos confirmados cubre el total; si no, permanece parcial.
+* **RN-P14:** Navegar a una pantalla de confirmación no constituye evidencia de pago. El estado debe derivarse de la operación persistida.
+* **RN-P15:** La integración del mixto requiere pruebas de regresión que demuestren que su comportamiento previo se conserva. La funcionalidad visual reportada por el usuario no se tomará como prueba de persistencia en base de datos.
+
+### 10.4 Jornadas, KDS, Realtime y dashboard
+
+* **RN-J06:** La apertura/cierre de jornada se persiste en `jornadas`; `localStorage` no es fuente de verdad.
+* **RN-J07:** Comandas y pagos deben quedar asociados a la jornada operativa correspondiente.
+* **RN-K06:** KDS consulta órdenes reales y conserva FIFO por timestamp confirmado de servidor.
+* **RN-K07:** Cambios a preparación, lista y entrega deben persistirse con actor y timestamp.
+* **RN-R01:** Realtime notifica cambios ya confirmados; al reconectar, cada vista vuelve a consultar el estado actual para reconciliar datos.
+* **RN-D01:** El dashboard distingue ventas, pagos recibidos, saldos pendientes y cancelaciones. El corte neto excluye propinas conforme a las reglas del producto.
+
+### 10.5 Criterios de aceptación complementarios
+
+| ID | Escenario | Resultado verificable |
+| :--- | :--- | :--- |
+| CA-14 | Enviar comanda con varias partidas y modificadores. | Cabecera, artículos y modificadores quedan persistidos o se revierte la operación completa. |
+| CA-15 | Repetir el envío con la misma clave idempotente. | Existe una sola comanda y un solo folio. |
+| CA-16 | Consultar listado/detalle tras recargar. | Se recuperan datos reales desde Supabase. |
+| CA-17 | Registrar efectivo. | Se persiste el movimiento y se recalcula saldo/cambio sin duplicidad. |
+| CA-18 | Registrar transferencia o tarjeta. | El movimiento queda persistido; la pantalla no simula una confirmación. |
+| CA-19 | Aplicar pago parcial y después liquidar. | El estado cambia de parcial a pagada únicamente al cubrir el total. |
+| CA-20 | Ejecutar el flujo mixto. | Se conserva el comportamiento existente y pasan las pruebas de regresión. |
+| CA-21 | Cerrar jornada y recargar. | El cierre se recupera desde la base de datos. |
+| CA-22 | Despachar desde KDS. | Estado y timestamp quedan persistidos y aparecen en historial. |
+| CA-23 | Actualizar desde otro dispositivo. | Las vistas sincronizan el cambio y no duplican tarjetas. |
+| CA-24 | Ejecutar una operación con rol no autorizado. | RLS/RPC la rechaza aunque se invoque fuera de la interfaz. |
+
+### 10.6 Entregas incrementales
+
+1. **Sprint A — Comandas:** creación transaccional, idempotencia, folio servidor, listado y detalle reales.
+2. **Sprint B — Pagos:** corregir métodos individuales; preservar el mixto y ejecutar regresiones.
+3. **Sprint C — Jornadas:** apertura/cierre persistidos y conciliación por jornada.
+4. **Sprint D — KDS:** cola real FIFO, transiciones y despacho persistidos.
+5. **Sprint E — Realtime y dashboard:** sincronización, reconexión y métricas conciliadas.
+
+Cada sprint requiere revisión y aprobación antes de modificar código, migraciones o infraestructura.
