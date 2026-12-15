@@ -41,43 +41,34 @@ const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
   >
     <PanelHeader role={requiredRole} currentPath={path} />
     <slot />
-    <script is:inline type="module">
-      const root = document.body;
+    <script>
+      import { getSupabaseClient } from "../scripts/supabase.js";
+
       const login = () => window.location.replace("/");
-      const url = root.dataset.supabaseUrl;
-      const key = root.dataset.supabaseKey;
-
-      if (!url || !key) {
-        document.body.innerHTML =
-          '<main class="contenido-panel"><p class="aviso">Falta configurar la conexión con Supabase.</p></main>';
-      } else {
-        try {
-          const { createClient } =
-            await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
-          const supabase = createClient(url, key);
-          const { data, error } = await supabase.auth.getSession();
-          if (error || !data.session) {
+      try {
+        const supabase = await getSupabaseClient();
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session) {
+          login();
+        } else {
+          const { data: role, error: roleError } = await supabase.rpc("get_my_role");
+          if (roleError || role !== document.body.dataset.requiredRole) {
+            await supabase.auth.signOut();
             login();
-          } else {
-            const { data: role, error: roleError } =
-              await supabase.rpc("get_my_role");
-            if (roleError || role !== root.dataset.requiredRole) {
-              await supabase.auth.signOut();
-              login();
-            }
           }
-
-          document.querySelectorAll("a.salir").forEach((link) => {
-            link.addEventListener("click", async (event) => {
-              event.preventDefault();
-              await supabase.auth.signOut();
-              login();
-            });
-          });
-        } catch {
-          document.body.innerHTML =
-            '<main class="contenido-panel"><p class="aviso">No se pudo verificar la sesión. Recarga la página.</p></main>';
         }
+
+        document.querySelectorAll("a.salir").forEach((link) => {
+          link.addEventListener("click", async (event) => {
+            event.preventDefault();
+            await supabase.auth.signOut();
+            login();
+          });
+        });
+      } catch (error) {
+        console.error("No se pudo verificar la sesión:", error);
+        document.body.innerHTML =
+          '<main class="contenido-panel"><p class="aviso">No se pudo verificar la sesión. Revisa la configuración de Supabase y recarga la página.</p></main>';
       }
     </script>
     <script>

@@ -1,25 +1,11 @@
 // src/scripts/login.js
+import { getSupabaseClient } from "./supabase.js";
 
 const ROLE_ROUTES = Object.freeze({
     administrador: "/admin/",
     mesero: "/mesero/",
     taquero: "/taquero/",
 });
-
-let supabaseClientPromise = null;
-
-/**
- * Carga y cachea el cliente de Supabase una sola vez por sesión de pestaña.
- * Complejidad: O(1) amortizado tras la primera importación dinámica.
- */
-async function getSupabaseClient(supabaseUrl, supabaseKey) {
-    if (!supabaseClientPromise) {
-        supabaseClientPromise = import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm").then(
-            ({ createClient }) => createClient(supabaseUrl, supabaseKey)
-        );
-    }
-    return supabaseClientPromise;
-}
 
 function setFeedback(element, message) {
     if (!element) return;

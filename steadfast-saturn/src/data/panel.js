@@ -1,20 +1,6 @@
 import { productos } from "./catalogo.js";
 import { comandas } from "./comandas.js";
-import { supabase } from "../lib/supabase.js";
-
-window.addEventListener("load", async () => {
-  const { data: sessionData, error: sessionError } =
-    await supabase.auth.getSession();
-
-  console.log("[SUPABASE] Sesión:", sessionData);
-  console.log("[SUPABASE] Error:", sessionError);
-
-  const { data: role, error: roleError } =
-    await supabase.rpc("get_my_role");
-
-  console.log("[SUPABASE] Rol:", role);
-  console.log("[SUPABASE] Error rol:", roleError);
-}); 
+import { getSupabaseClient } from "../scripts/supabase.js";
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const money = value => new Intl.NumberFormat("es-MX", { style: "currency", currency: "MXN" }).format(Number(value) || 0);
@@ -37,7 +23,6 @@ async function renderCatalogo() {
   const summary = $("[data-resumen-filtro]");
 
   try {
-    const { getSupabaseClient } = await import("../lib/supabase.js");
     const supabase = await getSupabaseClient();
 
     // Dos consultas acotadas evitan cargar filas innecesarias o ejecutar N+1.
@@ -111,7 +96,7 @@ async function renderCatalogo() {
         </section>`;
     }).join("");
 
-    $("[data-cat-num]").forEach(badge => {
+    $$("[data-cat-num]").forEach(badge => {
       const filter = badge.closest("[data-filtro-prod]")?.dataset.filtroProd;
       badge.textContent = filter === "todos"
         ? catalogProducts.length
@@ -262,7 +247,7 @@ prepararCobro();
 function preservarFolioEnNavegacion() {
   if (!folioActual) return;
   const rolePrefix = rolAdmin ? "/admin/" : "/mesero/";
-  $("a.metodo, .metodos a, a.volver, [data-entrega-mount] a, a[data-registrar]").forEach(link => {
+  $$("a.metodo, .metodos a, a.volver, [data-entrega-mount] a, a[data-registrar]").forEach(link => {
     const url = new URL(link.getAttribute("href") || "", location.origin);
     if (url.origin !== location.origin || !url.pathname.startsWith(rolePrefix)) return;
     url.searchParams.set("folio", folioActual);

@@ -195,10 +195,10 @@
     return true;
   }
   const jornada = leerJornada();
-  $('[data-jornada]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Jornada ' + String(jornada.numero).padStart(3, '0') + ' · ' + fechaJornada(jornada.openedAt) : 'Sin jornada activa'; });
-  $('[data-jornada-fecha]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Fecha de apertura: ' + fechaJornada(jornada.openedAt) : 'No hay una jornada abierta.'; });
-  $('.enviar').forEach(link => link.addEventListener('click', () => { if (link.getAttribute('aria-disabled') !== 'true') abrirJornada(); }));
-  $('[data-cerrar-jornada]').forEach(link => link.addEventListener('click', event => { if (!$('#reviso')?.checked) { event.preventDefault(); return; } cerrarJornada(); }));
+  $$('[data-jornada]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Jornada ' + String(jornada.numero).padStart(3, '0') + ' · ' + fechaJornada(jornada.openedAt) : 'Sin jornada activa'; });
+  $$('[data-jornada-fecha]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Fecha de apertura: ' + fechaJornada(jornada.openedAt) : 'No hay una jornada abierta.'; });
+  $$('.enviar').forEach(link => link.addEventListener('click', () => { if (link.getAttribute('aria-disabled') !== 'true') abrirJornada(); }));
+  $$('[data-cerrar-jornada]').forEach(link => link.addEventListener('click', event => { if (!$('#reviso')?.checked) { event.preventDefault(); return; } cerrarJornada(); }));
   /* Resumen: filtro de productos más vendidos */
   $$('.chip[data-filtro]').forEach(chip => chip.addEventListener('click', () => {
     $$('.chip[data-filtro]').forEach(c => c.classList.toggle('activa', c === chip));
