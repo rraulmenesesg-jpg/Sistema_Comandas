@@ -298,3 +298,97 @@ No se eliminarán detalles de comandas a los 3 días ni comandas individuales a 
 * Definir si el catálogo maneja modificadores con costo adicional o solo instrucciones.
 * Definir umbrales SLA configurables y horario operativo inicial.
 * Validar SQL y transacciones mediante pruebas de integración antes de desplegar.
+
+---
+
+## 14. Actualización de flujos operativos posterior a auditoría
+
+**Versión documental: 1.1 | Complemento de los flujos y modelo de datos existentes**
+
+Los nombres de tablas y campos definitivos deben corresponder a las migraciones vigentes del repositorio. Los siguientes pasos describen el comportamiento esperado de integración; no implican que ya esté implementado.
+
+### 14.1 Flujo de envío y persistencia de comanda
+
+1. Mesero selecciona modalidad, productos, cantidades, modificadores y notas.
+2. La interfaz valida que exista al menos un artículo válido y genera/conserva un UUID idempotente para el intento.
+3. Si no hay conexión, guarda el borrador pendiente en almacenamiento local y muestra **PENDIENTE DE SINCRONIZAR**. No asigna folio definitivo ni confirma recepción en cocina.
+4. Con conexión, envía la operación al backend/Supabase.
+5. La operación valida usuario, rol, jornada abierta, catálogo/precios y estructura de artículos.
+6. La base de datos asigna folio y timestamp de recepción; guarda cabecera, artículos y modificadores de forma atómica.
+7. Si confirma, la interfaz muestra folio, limpia el borrador y el KDS puede recibir el cambio.
+8. Si falla, conserva el borrador y permite reintentar con la misma clave idempotente.
+9. Al consultar listado o detalle, la interfaz obtiene la información persistida; no utiliza datos mock como fuente de verdad.
+
+### 14.2 Flujo de pago individual
+
+1. Mesero abre el cobro y consulta total, pagos previamente aplicados y saldo pendiente desde datos persistidos.
+2. Selecciona efectivo, transferencia o tarjeta.
+3. Captura el importe y los datos requeridos por el método. Para transferencia/tarjeta, confirma manualmente que verificó comprobante o terminal; no existe validación bancaria automática.
+4. La interfaz envía comanda, jornada, método, importe y clave idempotente a una operación transaccional autorizada.
+5. El backend valida rol, jornada, saldo e importe.
+6. En una transacción registra el movimiento y recalcula el estado de pago.
+7. Si el acumulado cubre el total, la comanda queda pagada; si es menor, permanece parcial. Un importe superior al saldo se rechaza según las reglas de negocio.
+8. La interfaz muestra confirmación solo después de recibir el resultado persistido y vuelve a consultar el saldo actualizado.
+
+### 14.3 Flujo mixto — preservar implementación existente
+
+El usuario reportó que el flujo mixto funciona con normalidad en la interfaz. Debe conservarse como referencia y no rediseñarse como parte de la corrección de métodos individuales.
+
+1. Revisar la secuencia actual de `cobro-mixto.js` y `mixto.astro`: validaciones, distribución por método, suma de importes, navegación y estados.
+2. Mantener la experiencia visual y reglas funcionales existentes.
+3. Verificar por separado si cada tramo del pago se persiste realmente en `pagos`; la funcionalidad de interfaz no demuestra persistencia.
+4. Si requiere conexión a base de datos, introducir únicamente el cambio mínimo aprobado para persistir la operación de forma atómica e idempotente.
+5. Ejecutar pruebas de regresión antes/después: suma de tramos, pago parcial, liquidación, cambio, sobrepago, doble toque y reintento.
+6. Cualquier cambio adicional de UX o comportamiento requiere aprobación expresa.
+
+### 14.4 Flujo de jornada
+
+1. La aplicación consulta la jornada operativa desde Supabase.
+2. La apertura/cierre se registra en la tabla `jornadas`; el estado local solo puede actuar como caché visual.
+3. Las comandas y pagos quedan vinculados a la jornada correspondiente.
+4. El administrador solicita cierre explícito.
+5. El backend valida permisos, bloquea la jornada y calcula los resúmenes dentro de una operación atómica.
+6. Tras confirmar, la interfaz presenta el cierre persistido. Una vista previa no cierra la jornada.
+7. Las nuevas comandas posteriores al cierre se asignan a la siguiente jornada conforme a la regla del producto.
+
+### 14.5 Flujo KDS y despacho
+
+1. KDS consulta comandas activas reales de la jornada.
+2. Ordena por timestamp de recepción del servidor y folio como criterio de desempate.
+3. Presenta partidas, cantidades, modificadores, notas y cronómetro.
+4. Taquero inicia preparación y después marca la comanda como lista.
+5. Cada transición valida rol y estado anterior permitido y registra actor/fecha.
+6. Mesero confirma entrega; el sistema persiste la transición.
+7. Si falla la conexión, la interfaz no marca la acción como confirmada. Al reconectar vuelve a consultar el estado real.
+
+### 14.6 Flujo Realtime y recuperación
+
+1. Las vistas autorizadas se suscriben a los cambios relevantes de su jornada.
+2. Solo se notifican operaciones confirmadas por la base de datos.
+3. Cada tarjeta se identifica por UUID de comanda para evitar duplicados.
+4. Si se pierde conexión, la interfaz indica estado degradado y no simula confirmaciones.
+5. Al reconectar, vuelve a consultar la fuente de verdad y reconcilia el estado local antes de continuar.
+
+### 14.7 Excepciones e invariantes
+
+| Condición | Respuesta del sistema | Invariante |
+| :--- | :--- | :--- |
+| Doble toque o reintento | Reutilizar clave idempotente y devolver resultado existente. | Una operación lógica no crea duplicados. |
+| Error al guardar una partida | Revertir la transacción completa y conservar borrador. | No hay comandas incompletas. |
+| Pago superior al saldo | Rechazar y mostrar saldo actualizado. | No hay sobrepago accidental. |
+| Pago duplicado | Rechazar por idempotencia/restricción única. | No se duplica el ingreso. |
+| Jornada cerrada | Rechazar operaciones no autorizadas para esa jornada. | No se agregan operaciones a jornada cerrada. |
+| Rol insuficiente | RLS/RPC rechaza la operación. | La seguridad no depende de ocultar botones. |
+| Realtime desconectado | Consultar nuevamente al reconectar. | La interfaz converge con el estado persistido. |
+
+### 14.8 Fuente de verdad por operación
+
+| Operación | Fuente de verdad | Control |
+| :--- | :--- | :--- |
+| Crear comanda | `comandas`, `items_comanda`, `modificadores_item` | Operación atómica, rol y jornada activa. |
+| Registrar pago | `pagos` y estado de pago de comanda | RPC/función transaccional e idempotencia. |
+| Jornada | `jornadas` | Permiso de administrador y cierre atómico. |
+| Preparación/entrega | `comandas` y `comanda_eventos` | Transiciones válidas, actor y timestamp. |
+| Métricas | Comandas, partidas, pagos y resúmenes | Lectura autorizada y conciliación. |
+
+Los nombres de RPC, parámetros y restricciones definitivos se fijarán al revisar la implementación y migraciones activas; no se presuponen nombres de funciones aún no verificadas.
