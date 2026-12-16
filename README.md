@@ -1,80 +1,39 @@
-# Sistema de Comandas — Taquería Los Pepes
+# Reporte de horas de trabajo
+**SISTEMA DE COMANDAS / LOS PEPES**  
+*Integración de datos, Plancha FIFO y Supabase Realtime*  
+**Fechas:** 15 y 16 de diciembre de 2026
 
-Sistema web para gestionar comandas, preparación, pagos y jornadas de la taquería.
+---
 
-## Estado actual
+## Resumen General
+- **Horas-persona:** 3 h
+- **Integrantes:** 1
+- **Rama / Entregable:** `feat/conexion-datos` (PR hacia `devops-inplementacion-mokops`)
 
-- Arquitectura objetivo: Astro + TypeScript + Supabase + Vercel.
-- Persistencia y autenticación previstas: Supabase (PostgreSQL y Auth).
-- Actualización en tiempo real prevista: Supabase Realtime, pendiente de spike técnico.
-- La pantalla `/login` es únicamente una maqueta visual. Todavía no autentica usuarios ni consulta Supabase.
-- El proyecto Astro creado localmente como `steadfast-saturn` todavía no está integrado correctamente en la raíz. El elemento `steadfast-saturn` de GitHub es un gitlink, no una carpeta con el código fuente disponible en este repositorio.
+---
 
-## Interfaz de login
+## 01 Registro de horas
 
-- `src/pages/login.astro`: página de acceso, ruta `/login`.
-- `src/styles/login.css`: estilos responsive.
-- La interacción de mostrar/ocultar contraseña y el envío de demostración están dentro de la página. No se transmiten credenciales.
+| Integrante | 15/12/2026 | 16/12/2026 | Total | monto | pago | verificacion |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| Alan Kiev Gutiérrez Gómez | 1 h | 2 h | 3 h | 346.5 | pendiente | pendiente |
+| **Total** | **1 h** | **2 h** | **3 h** | **346.5** | **pendiente** | **1 pendiente** |
 
-Para ejecutar la ruta debe integrarse el proyecto Astro completo en la raíz y existir `package.json`, `package-lock.json`, `astro.config.mjs` y la configuración de dependencias.
+---
 
-## Configuración de Supabase
+## 02 Actividades realizadas
 
-1. Copia `.env.example` como `.env` en la raíz.
-2. Sustituye `PUBLIC_SUPABASE_URL` y `PUBLIC_SUPABASE_PUBLISHABLE_KEY` por los valores de Supabase Dashboard → Project Settings → API Keys.
-3. No subas el archivo `.env` real.
-4. Nunca expongas `service_role` ni Secret Keys mediante variables `PUBLIC_`.
+### 15 de diciembre (11:00 p. m. – 12:00 a. m.)
+Configuración de entorno y conexión de datos con Supabase; análisis de la estructura del componente de comandas y preparación de la consulta para la vista operativa del taquero.
 
-La Publishable Key puede estar disponible en el cliente únicamente con políticas RLS correctamente configuradas. La seguridad no debe depender de ocultar esa clave.
+### 16 de diciembre (12:00 a. m. – 2:00 a. m.)
+Implementación de la Plancha FIFO en tiempo real (`src/data/panel.js`), programación del semáforo de tiempos y prioridad, funcionalidad de "Marcar lista" conectada a la actualización de `estado_operativo` en base de datos, suscripción a Supabase Realtime sobre `public.comandas`, prevención de conflictos con el prototipo estático (`src/scripts/panel.js`), pruebas integrales entre roles (`mesero` y `taquero`) y envío de Pull Request hacia `devops-inplementacion-mokops`.
 
-## Estructura prevista
+---
 
-```text
-Sistema_Comandas/
-├── public/
-├── src/
-│   ├── components/
-│   ├── layouts/
-│   ├── lib/
-│   ├── pages/
-│   │   └── login.astro
-│   └── styles/
-│       └── login.css
-├── documentacion/
-├── .env.example
-├── .gitignore
-├── package.json
-├── package-lock.json
-└── astro.config.mjs
-```
+## 03 Resultados obtenidos
+Plancha de cocina operando en tiempo real con ordenamiento FIFO y sincronización automática entre mesero y taquero sin recargar la página; actualización directa de estados en PostgreSQL/Supabase y entrega formal del código mediante Pull Request en GitHub.
 
-## Desarrollo local
+---
 
-Cuando Astro esté integrado en la raíz:
-
-```powershell
-npm ci
-npm run dev
-```
-
-Astro suele iniciar en `http://localhost:4321`.
-
-## Documentación
-
-Consulta `documentacion/` para el PRD, los flujos operativos, el diagnóstico técnico y la guía visual.
-
-## Próximos pasos técnicos
-
-1. Integrar el proyecto Astro existente y corregir el gitlink `steadfast-saturn` sin perder archivos locales.
-2. Verificar instalación, scripts y build de producción.
-3. Configurar Supabase SSR/Auth con `@supabase/ssr` y `@supabase/supabase-js`.
-4. Definir perfiles y roles (mesero, taquero, administrador) junto con políticas RLS.
-5. Implementar autenticación y protección server-side de rutas.
-6. Validar Supabase Realtime antes de adoptar el flujo operativo.
-
-## Seguridad
-
-- No guardar secretos en el repositorio.
-- No utilizar credenciales privilegiadas desde el navegador.
-- Validar permisos y reglas de negocio en servidor y base de datos.
-- Mantener auditoría de cambios operativos.
+> **Observación:** Jornada continua realizada de 11:00 p. m. del 15 de diciembre a 2:00 a. m. del 16 de diciembre de 2026 (1 hora el 15/12 y 2 horas el 16/12, a razón de $115.50/h).
