@@ -1,0 +1,16 @@
+---
+interface Props {
+  label: string;
+  tone?: "success" | "warning" | "danger" | "neutral" | "info";
+}
+
+const { label, tone = "neutral" } = Astro.props;
+const tones = {
+  success: "verde",
+  warning: "amarilla",
+  danger: "roja",
+  neutral: "neutra",
+  info: "",
+};
+---
+<span class:list={["etiqueta", tones[tone]]}>{label}</span>

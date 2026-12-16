@@ -1,0 +1,24 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Comandas | Los Pepes" bodyClass="panel">
+  <header class="topbar">
+    <nav aria-label="Menú" class="tabs">
+      <a href="/admin">Cierre</a><a href="/admin/comandas" aria-current="page">Comandas</a>
+      <a href="/admin/nueva">Nueva</a><a href="/admin/listas">Por cobrar</a><a href="/admin/plancha">Plancha</a>
+      <a href="/admin/catalogo">Catálogo</a><a href="/admin/historial-admin">Historial</a>
+    </nav>
+    <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+  </header>
+  <main class="contenido-panel">
+    <section class="tarjeta">
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Folio</th><th class="col-tipo">Tipo</th><th>Estado</th><th>Total</th><th></th></tr></thead>
+          <tbody data-comandas-mount><tr><td colspan="5" class="suave">No hay comandas cargadas.</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</PanelLayout>

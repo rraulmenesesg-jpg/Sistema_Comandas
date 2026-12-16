@@ -1,0 +1,20 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Por cobrar | Los Pepes" bodyClass="panel">
+  <header class="topbar">
+    <nav aria-label="Menú" class="tabs">
+      <a href="/mesero">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas" aria-current="page">Por cobrar</a>
+    </nav>
+    <div class="topbar-der">
+      <span class="jornada" data-jornada>Jornada activa</span>
+      <a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a>
+    </div>
+  </header>
+  <main class="contenido-panel">
+    <div class="listo-grid" data-comandas-por-cobrar>
+      <p class="suave" role="status">No hay comandas cargadas.</p>
+    </div>
+  </main>
+</PanelLayout>

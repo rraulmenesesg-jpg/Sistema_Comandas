@@ -1,0 +1,45 @@
+---
+interface Item {
+  quantity: number;
+  name: string;
+  note?: string;
+}
+
+interface Props {
+  folio: string;
+  items: Item[];
+  priority?: boolean;
+  hidden?: boolean;
+  actionLabel?: string;
+  createdAt?: string;
+  elapsedMinutes?: number;
+}
+
+const {
+  folio,
+  items,
+  priority = false,
+  hidden = false,
+  actionLabel = "Marcar lista",
+  createdAt,
+  elapsedMinutes,
+} = Astro.props;
+---
+
+<article class:list={["post", { prioridad: priority }]} data-created-at={createdAt} data-minutos-demo={elapsedMinutes} hidden={hidden}>
+  <span class="folio">{folio}</span>
+  <ul>
+    {items.map((item) => (
+      <li>
+        <b>{item.quantity}×</b>
+        <span>
+          {item.name}
+          {item.note && <small>{item.note}</small>}
+        </span>
+      </li>
+    ))}
+  </ul>
+  <button class="boton" data-lista type="button">
+    {actionLabel}
+  </button>
+</article>

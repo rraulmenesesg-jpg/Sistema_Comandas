@@ -1,0 +1,15 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Pagada | Los Pepes" bodyClass="panel ">
+<header class="topbar">
+<nav aria-label="Menú" class="tabs"><a href="/mesero">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas" aria-current="page">Por cobrar</a></nav>
+<div class="topbar-der"><span class="jornada" data-jornada>Jornada activa</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+</header>
+<main class="contenido-panel">
+<section class="tarjeta confirma centrado" data-resultado-pagada><span class="etiqueta verde grande-et"><span aria-hidden="true" class="ico i-check"></span> Pagada</span>
+<p class="cifra" data-pagada-monto>$0.00</p><small data-pagada-detalle>Cargando detalle de pago…</small>
+<a class="boton grande" href="/mesero">Volver a comandas</a></section>
+</main>
+</PanelLayout>

@@ -1,0 +1,18 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Solicitud | Los Pepes" bodyClass="panel">
+  <header class="topbar">
+    <nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas">Por cobrar</a></nav>
+    <div class="topbar-der"><span class="jornada" data-jornada>Jornada activa</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+  </header>
+  <main class="contenido-panel" data-solicitud-resultado>
+    <section class="tarjeta pila centrado">
+      <span class="etiqueta grande-et" data-solicitud-badge>Resultado</span>
+      <h2 data-solicitud-titulo>Procesando solicitud…</h2>
+      <p class="suave" data-solicitud-mensaje></p>
+      <a class="boton grande centrado" href="/mesero">Volver a comandas</a>
+    </section>
+  </main>
+</PanelLayout>

@@ -1,0 +1,26 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+---
+
+<PanelLayout title="Modificar comanda | Los Pepes" bodyClass="panel">
+  <header class="topbar">
+    <nav aria-label="Menú" class="tabs"><a href="/mesero" aria-current="page">Comandas</a><a href="/mesero/nueva">Nueva</a><a href="/mesero/listas">Por cobrar</a></nav>
+    <div class="topbar-der"><span class="jornada" data-jornada>Jornada activa</span><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
+  </header>
+  <main class="contenido-panel">
+    <a class="volver" data-volver-detalle href="/mesero/detalle"><span aria-hidden="true" class="ico i-izquierda"></span> Comanda</a>
+    <section class="tarjeta pila centrado" data-editar-comanda>
+      <h2 data-editar-titulo>Modificar comanda</h2>
+      <p class="suave">Puedes ajustar cantidades, agregar productos o quitar partidas mientras la comanda no esté en las primeras 2 posiciones de plancha.</p>
+      <div class="aviso" data-editar-aviso hidden></div>
+      <div class="edicion-grid" data-editar-grid>
+        <p class="suave">Cargando comanda y catálogo…</p>
+      </div>
+      <div class="campo">
+        <label for="mot">Detalle del cambio (opcional)</label>
+        <textarea id="mot" rows="2" placeholder="Ej. quitar 1 bistec y agregar 2 suadero"></textarea>
+      </div>
+      <button class="boton grande" type="button" data-enviar-modificacion>Enviar solicitud</button>
+    </section>
+  </main>
+</PanelLayout>

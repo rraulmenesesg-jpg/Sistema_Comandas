@@ -1,0 +1,78 @@
+---
+import "../styles/components.css";
+import "../styles/layouts.css";
+import "../styles/pages.css";
+import PanelHeader from "../components/shared/PanelHeader.astro";
+
+interface Props {
+  title: string;
+  bodyClass?: string;
+}
+
+const { title, bodyClass = "panel" } = Astro.props;
+const path = Astro.url.pathname;
+const requiredRole = path === "/admin" || path.startsWith("/admin/")
+  ? "administrador"
+  : path === "/taquero" || path.startsWith("/taquero/")
+    ? "taquero"
+    : "mesero";
+const supabaseUrl = import.meta.env.PUBLIC_SUPABASE_URL ?? "";
+const supabaseKey = import.meta.env.PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? "";
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#38253A" />
+    <meta
+      name="description"
+      content="Sistema operativo de comandas de Taquería Los Pepes."
+    />
+    <link rel="icon" href="/isotipo_principal.ico" />
+    <title>{title} | Taquería Los Pepes</title>
+  </head>
+  <body
+    class={bodyClass}
+    data-required-role={requiredRole}
+    data-supabase-url={supabaseUrl}
+    data-supabase-key={supabaseKey}
+  >
+    <PanelHeader role={requiredRole} currentPath={path} />
+    <slot />
+    <script>
+      import { getSupabaseClient } from "../scripts/supabase.js";
+
+      const login = () => window.location.replace("/");
+      try {
+        const supabase = await getSupabaseClient();
+        const { data, error } = await supabase.auth.getSession();
+        if (error || !data.session) {
+          login();
+        } else {
+          const { data: role, error: roleError } = await supabase.rpc("get_my_role");
+          if (roleError || role !== document.body.dataset.requiredRole) {
+            await supabase.auth.signOut();
+            login();
+          }
+        }
+
+        document.querySelectorAll("a.salir").forEach((link) => {
+          link.addEventListener("click", async (event) => {
+            event.preventDefault();
+            await supabase.auth.signOut();
+            login();
+          });
+        });
+      } catch (error) {
+        console.error("No se pudo verificar la sesión:", error);
+        document.body.innerHTML =
+          '<main class="contenido-panel"><p class="aviso">No se pudo verificar la sesión. Revisa la configuración de Supabase y recarga la página.</p></main>';
+      }
+    </script>
+    <script>
+      import "../data/panel.js";
+    </script>
+  </body>
+</html>
