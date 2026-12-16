@@ -16,8 +16,8 @@
 
 | Integrante | 15/12/2026 | 16/12/2026 | Total | monto | pago | verificacion |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: |
-| Alan Kiev Gutiérrez Gómez | 1 h | 2 h | 3 h | 346.5 | Pagado | pendiente |
-| **Total** | **1 h** | **2 h** | **3 h** | **346.5** | **Liquidado** | **1 pendiente** |
+| Alan Kiev Gutiérrez Gómez | 1 h | 2 h | 3 h | 346.5 | Pagado | verificado |
+| **Total** | **1 h** | **2 h** | **3 h** | **346.5** | **Liquidado** | **1 verificado** |
 
 ---
 
