@@ -223,22 +223,25 @@ import { getSupabaseClient } from "./supabase.js";
   };
   if ($('[data-created-at]')) { actualizarSemaforo(); window.setInterval(actualizarSemaforo, 30_000); }
 
-  /* Plancha: al marcar lista se quita la comanda y entra la siguiente. */
-  const refrescarPlancha = () => {
-    const visibles = $$('.post').filter(p => !p.hidden);
-    visibles.forEach((p, i) => p.classList.toggle('prioridad', i === 0));
-    const vacia = $('.vacia');
-    if (vacia) vacia.hidden = visibles.length > 0;
-  };
-  $$('[data-lista]').forEach(btn => btn.addEventListener('click', () => {
-    const post = btn.closest('.post');
-    if (!post) return;
-    post.remove();
-    const sig = $('.post[hidden]');
-    if (sig) sig.hidden = false;
-    refrescarPlancha();
-  }));
-  if ($('.plancha')) refrescarPlancha();
+  /* Plancha estática de demostración (solo cuando no está conectada a Supabase) */
+  if (!$('[data-plancha-mount]')) {
+    const refrescarPlancha = () => {
+      const visibles = $$('.post').filter(p => !p.hidden);
+      visibles.forEach((p, i) => p.classList.toggle('prioridad', i === 0));
+      const vacia = $('.vacia');
+      if (vacia) vacia.hidden = visibles.length > 0;
+    };
+    $$('[data-lista]').forEach(btn => btn.addEventListener('click', () => {
+      const post = btn.closest('.post');
+      if (!post) return;
+      post.remove();
+      const sig = $('.post[hidden]');
+      if (sig) sig.hidden = false;
+      refrescarPlancha();
+    }));
+    if ($('.plancha')) refrescarPlancha();
+  }
+
   /* Jornada local de prototipo; al integrar Supabase, openedAt/closedAt serán timestamps del servidor. */
   const JORNADA_KEY = 'los-pepes:jornada-activa:v1';
   const HISTORIAL_KEY = 'los-pepes:jornadas:v1';
