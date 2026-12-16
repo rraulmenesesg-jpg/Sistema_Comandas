@@ -511,10 +511,141 @@ function preservarIdentificadorEnNavegacion(comanda) {
   });
 }
 
+async function renderPlancha(supabase) {
+  const mount = $("[data-plancha-mount]");
+  if (!mount) return;
+
+  const MAX_VISIBLES = 3;
+
+  const pintarCola = (rows) => {
+    if (!rows.length) {
+      mount.innerHTML = '<div class="vacia">Sin comandas por preparar</div>';
+      return;
+    }
+
+    mount.innerHTML = rows.map((comanda, index) => {
+      const itemsHtml = (comanda.items_comanda ?? []).map(partida => {
+        const mods = (partida.modificadores_item ?? []).map(m => m.nombre).filter(Boolean);
+        const nota = partida.notas || mods.join(", ");
+        return `
+          <li>
+            <b>${partida.cantidad}×</b>
+            <span>
+              ${escapeHTML(partida.nombre_producto_historico)}
+              ${nota ? `<small>${escapeHTML(nota)}</small>` : ""}
+            </span>
+          </li>`;
+      }).join("");
+
+      return `
+        <article
+          class="post${index === 0 ? " prioridad" : ""}"
+          data-comanda-id="${escapeHTML(comanda.id)}"
+          data-created-at="${escapeHTML(comanda.received_at || "")}"
+          ${index >= MAX_VISIBLES ? "hidden" : ""}
+        >
+          <span class="folio">${formatFolio(comanda.folio_diario)}</span>
+          <ul>${itemsHtml}</ul>
+          <button class="boton" data-lista type="button">Marcar lista</button>
+        </article>`;
+    }).join("") + '<div class="vacia" hidden>Sin comandas por preparar</div>';
+
+    // Actualiza colores de semáforo al instante
+    $$("[data-created-at]", mount).forEach(ticket => {
+      const createdAt = Date.parse(ticket.dataset.createdAt || "");
+      if (!Number.isFinite(createdAt)) return;
+      const minutos = Math.max(0, (Date.now() - createdAt) / 60_000);
+      ticket.classList.toggle("verde", minutos <= 5);
+      ticket.classList.toggle("amarillo", minutos > 5 && minutos <= 10);
+      ticket.classList.toggle("rojo", minutos > 10);
+    });
+  };
+
+  const cargarPlancha = async () => {
+    try {
+      const { data, error } = await supabase
+        .from("comandas")
+        .select(`
+          id,
+          folio_diario,
+          tipo_orden,
+          estado_operativo,
+          received_at,
+          items_comanda (
+            id,
+            nombre_producto_historico,
+            cantidad,
+            notas,
+            modificadores_item ( nombre )
+          )
+        `)
+        .in("estado_operativo", ["en_cola", "en_preparacion"])
+        .order("received_at", { ascending: true });
+
+      if (error) throw error;
+      pintarCola(data ?? []);
+    } catch (error) {
+      console.error("Error al cargar comandas en plancha:", error);
+      mount.innerHTML = '<div class="vacia">No se pudieron cargar las comandas en plancha.</div>';
+    }
+  };
+
+  // Al presionar "Marcar lista", actualiza estado_operativo en Supabase y avanza la cola FIFO
+  mount.addEventListener("click", async (event) => {
+    const btn = event.target.closest("[data-lista]");
+    if (!btn || btn.disabled) return;
+
+    const post = btn.closest(".post");
+    const comandaId = post?.dataset.comandaId;
+    if (!comandaId) return;
+
+    btn.disabled = true;
+    const textoOriginal = btn.textContent;
+    btn.textContent = "Marcando…";
+
+    try {
+      const { error } = await supabase
+        .from("comandas")
+        .update({ estado_operativo: "lista" })
+        .eq("id", comandaId);
+
+      if (error) throw error;
+
+      post.remove();
+      const sig = $(".post[hidden]", mount);
+      if (sig) sig.hidden = false;
+
+      const visibles = $$(".post", mount).filter(p => !p.hidden);
+      visibles.forEach((p, i) => p.classList.toggle("prioridad", i === 0));
+      const vacia = $(".vacia", mount);
+      if (vacia) vacia.hidden = visibles.length > 0;
+    } catch (error) {
+      console.error("No se pudo marcar la comanda como lista:", error);
+      btn.disabled = false;
+      btn.textContent = textoOriginal;
+    }
+  });
+
+  await cargarPlancha();
+
+  // Realtime: escucha nuevas comandas o cambios de estado en tiempo real
+  supabase
+    .channel("plancha-comandas-realtime")
+    .on(
+      "postgres_changes",
+      { event: "*", schema: "public", table: "comandas" },
+      () => {
+        cargarPlancha();
+      }
+    )
+    .subscribe();
+}
+
 const supabase = await getSupabaseClient();
 const activeJornada = await renderJornadaHeader(supabase);
 await renderCatalogo(supabase);
 await renderComandas(supabase, activeJornada);
+await renderPlancha(supabase);
 
 let comandoActual = null;
 try {
