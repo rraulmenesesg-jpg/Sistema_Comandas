@@ -15,11 +15,8 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
     <div class="nueva">
       <section class="carta-wrap">
         <div class="barra-categorias">
-          <div class="grupo-categorias">
-            <button class="chip-cat activa" data-filtro-prod="todos" type="button" aria-pressed="true">Todos <span class="cat-num" data-cat-num>0</span></button>
-            <button class="chip-cat" data-filtro-prod="Tacos" type="button" aria-pressed="false">Tacos <span class="cat-num" data-cat-num>0</span></button>
-            <button class="chip-cat" data-filtro-prod="Burritos" type="button" aria-pressed="false">Burritos <span class="cat-num" data-cat-num>0</span></button>
-            <button class="chip-cat" data-filtro-prod="Bebidas" type="button" aria-pressed="false">Bebidas <span class="cat-num" data-cat-num>0</span></button>
+          <div class="grupo-categorias" data-categorias-mount>
+            <span class="suave" role="status">Cargando categorías…</span>
           </div>
           <a class="atajo-borrador" href="#borrador">Ir al borrador</a>
         </div>

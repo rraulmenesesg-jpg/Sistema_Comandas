@@ -8,8 +8,8 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 <div class="topbar-der"><a class="salir" href="/">Salir <span aria-hidden="true" class="ico i-salir"></span></a></div>
 </header>
 <main class="contenido-panel">
-<section class="tarjeta confirma centrado"><span class="etiqueta verde grande-et"><span aria-hidden="true" class="ico i-check"></span> Pagada</span>
-<p class="cifra">$150.00</p><small>#017 · Saldo pendiente $0.00</small>
+<section class="tarjeta confirma centrado" data-resultado-pagada><span class="etiqueta verde grande-et"><span aria-hidden="true" class="ico i-check"></span> Pagada</span>
+<p class="cifra" data-pagada-monto>$0.00</p><small data-pagada-detalle>Cargando detalle de pago…</small>
 <a class="boton grande" href="/admin/comandas">Volver a comandas</a></section>
 </main>
 </PanelLayout>

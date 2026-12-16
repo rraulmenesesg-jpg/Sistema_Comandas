@@ -15,7 +15,7 @@ import PanelLayout from "../../layouts/PanelLayout.astro";
 <div class="dos-campos"><div class="campo"><label for="efectivo">En efectivo</label><input id="efectivo" min="0" step="0.01" inputmode="decimal" type="number" value=""/></div><div class="campo"><label for="resto" data-resto-label>Por transferencia</label><input id="resto" min="0" step="0.01" inputmode="decimal" type="number" value=""/></div></div><div class="resto-por">El resto por:</div><div class="chips" role="group" aria-label="Resto por"><label><input checked="" name="resto-por" value="transferencia" type="radio"/><span>Transferencia</span></label><label><input name="resto-por" value="tarjeta" type="radio"/><span>Tarjeta</span></label></div><label class="opcion"><input data-verifica="" type="checkbox"/> Verifiqué manualmente el pago</label>
 </section>
 <aside class="cobro-der">
-<div class="total"><small>#017 · Total a cobrar</small><p class="cifra" data-total-formateado>$0.00</p></div>
+<div class="total"><small data-folio-cobro>Comanda seleccionada</small><p class="cifra" data-total-formateado>$0.00</p></div>
 <div class="cambio" data-cambio-box=""><small data-cambio-et="">Cambio</small><p class="cifra" data-cambio="">$0.00</p></div>
 <a class="boton grande" data-registrar="" href="/admin/pagada" data-pagada="/admin/pagada" data-parcial="/admin/parcial">Registrar pago</a>
 </aside>

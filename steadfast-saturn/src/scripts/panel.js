@@ -1,11 +1,18 @@
-/* Comportamiento básico del panel. Las vistas funcionan sin este archivo;
-   aquí solo se simula lo mínimo para probar el flujo. */
-(function () {
+import { getSupabaseClient } from "./supabase.js";
+
+/* Comportamiento básico del panel y envío de comandas a Supabase. */
+(async function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const money = n => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const esc = t => String(t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const bloquear = (el, si) => el && el.setAttribute('aria-disabled', si ? 'true' : 'false');
+  const randomUuid = () => (typeof crypto !== 'undefined' && crypto.randomUUID
+    ? crypto.randomUUID()
+    : 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, ch => {
+      const r = (Math.random() * 16) | 0;
+      return (ch === 'x' ? r : (r & 0x3) | 0x8).toString(16);
+    }));
 
   /* Botones que esperan una confirmación (checkbox) */
   $$('[data-requiere]').forEach(btn => {
@@ -39,6 +46,23 @@
     const resumenFiltro = $('[data-resumen-filtro]');
     const notasRapidas = ['Sin cebolla', 'Sin cilantro', 'Con todo', 'Con queso'];
     let filtroActual = 'todos';
+    let draftIdempotencyKey = randomUuid();
+    let enviando = false;
+
+    const pieBorrador = $('.pie-borrador');
+    let errorEl = $('[data-error-comanda]', pieBorrador || document);
+    if (!errorEl && pieBorrador) {
+      errorEl = document.createElement('p');
+      errorEl.className = 'aviso';
+      errorEl.dataset.errorComanda = '';
+      errorEl.hidden = true;
+      pieBorrador.prepend(errorEl);
+    }
+    const setDraftError = msg => {
+      if (!errorEl) return;
+      errorEl.textContent = msg || '';
+      errorEl.hidden = !msg;
+    };
 
     const por = id => prods.find(p => p.id === id);
 
@@ -85,8 +109,52 @@
           ${p.abierta ? `<div class="nota-opciones">${notasRapidas.map(nota => `<button type="button" class="nota-chip${p.nota === nota ? ' activa' : ''}" data-setnota="${p.id}" data-valor="${nota}">${nota}</button>`).join('')}<button type="button" class="nota-chip clara" data-clearnota="${p.id}">Quitar nota</button></div>` : ''}
         </li>`).join('') : '<li class="vacio">Toca + para agregar productos</li>';
       total.textContent = money(suma);
-      bloquear(enviar, n === 0);
+      if (n === 0) draftIdempotencyKey = randomUuid();
+      if (!enviando) bloquear(enviar, n === 0);
     }
+
+    enviar?.addEventListener('click', async event => {
+      event.preventDefault();
+      if (enviando || enviar.getAttribute('aria-disabled') === 'true') return;
+
+      const act = prods.filter(p => p.qty > 0);
+      if (!act.length) return;
+
+      enviando = true;
+      setDraftError('');
+      bloquear(enviar, true);
+      const originalHtml = enviar.innerHTML;
+      enviar.textContent = 'Enviando a plancha…';
+
+      try {
+        const supabase = await getSupabaseClient();
+        const tipoOrden = $('input[name="tipo"]:checked')?.value === 'llevar' ? 'llevar' : 'general';
+        const items = act.map(p => ({
+          platillo_id: Number(p.id),
+          cantidad: p.qty,
+          nota: p.nota || null,
+          modificadores: p.nota ? [p.nota] : [],
+        }));
+
+        const { error } = await supabase.rpc('crear_comanda', {
+          p_idempotency_key: draftIdempotencyKey,
+          p_tipo_orden: tipoOrden,
+          p_items: items,
+          p_nombre_cliente: null,
+        });
+        if (error) throw error;
+
+        draftIdempotencyKey = randomUuid();
+        const destino = enviar.getAttribute('href') || (location.pathname.includes('/admin/') ? '/admin/comandas' : '/mesero');
+        window.location.assign(destino);
+      } catch (error) {
+        console.error('No se pudo registrar la comanda:', error);
+        setDraftError(error?.message || 'No se pudo enviar la comanda. Intenta nuevamente.');
+        enviando = false;
+        enviar.innerHTML = originalHtml;
+        bloquear(enviar, prods.every(p => p.qty === 0));
+      }
+    });
 
     document.addEventListener('click', e => {
       const filtro = e.target.closest('[data-filtro-prod]');
@@ -101,11 +169,13 @@
         carta.scrollTop = 0;
       } else if (mas) {
         por(mas.dataset.mas).qty++;
+        setDraftError('');
         pintar();
       } else if (menos) {
         const p = por(menos.dataset.menos);
         p.qty = Math.max(0, p.qty - 1);
         if (!p.qty) { p.nota = ''; p.abierta = false; }
+        setDraftError('');
         pintar();
       } else if (nota) {
         const p = por(nota.dataset.nota);
@@ -176,15 +246,6 @@
   const guardarJSON = (key, value) => { try { localStorage.setItem(key, JSON.stringify(value)); } catch {} };
   const fechaJornada = value => value ? new Intl.DateTimeFormat('es-MX', { dateStyle: 'long', timeZone: 'America/Mexico_City' }).format(new Date(value)) : 'Sin jornada abierta';
   const leerJornada = () => leerJSON(JORNADA_KEY, null);
-  function abrirJornada() {
-    const activa = leerJornada();
-    if (activa && !activa.closedAt) return activa;
-    const historial = leerJSON(HISTORIAL_KEY, []);
-    const numero = (historial[0]?.numero || activa?.numero || 0) + 1;
-    const nueva = { numero, openedAt: new Date().toISOString(), closedAt: null };
-    guardarJSON(JORNADA_KEY, nueva);
-    return nueva;
-  }
   function cerrarJornada() {
     const activa = leerJornada();
     if (!activa || activa.closedAt) return false;
@@ -195,9 +256,11 @@
     return true;
   }
   const jornada = leerJornada();
-  $$('[data-jornada]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Jornada ' + String(jornada.numero).padStart(3, '0') + ' · ' + fechaJornada(jornada.openedAt) : 'Sin jornada activa'; });
+  $$('[data-jornada]').forEach(el => {
+    if (el.dataset.jornadaSynced === 'true') return;
+    el.textContent = jornada && !jornada.closedAt ? 'Jornada ' + String(jornada.numero).padStart(3, '0') + ' · ' + fechaJornada(jornada.openedAt) : 'Sin jornada activa';
+  });
   $$('[data-jornada-fecha]').forEach(el => { el.textContent = jornada && !jornada.closedAt ? 'Fecha de apertura: ' + fechaJornada(jornada.openedAt) : 'No hay una jornada abierta.'; });
-  $$('.enviar').forEach(link => link.addEventListener('click', () => { if (link.getAttribute('aria-disabled') !== 'true') abrirJornada(); }));
   $$('[data-cerrar-jornada]').forEach(link => link.addEventListener('click', event => { if (!$('#reviso')?.checked) { event.preventDefault(); return; } cerrarJornada(); }));
   /* Resumen: filtro de productos más vendidos */
   $$('.chip[data-filtro]').forEach(chip => chip.addEventListener('click', () => {
